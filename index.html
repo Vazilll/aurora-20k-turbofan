@@ -1,0 +1,3717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>АВРОРА-20K — 3D модель ТРДД из 20 000 деталей</title>
+  <style>
+    :root {
+      --background: #0b0e14;
+      --card: #121722;
+      --border: #252f42;
+      --foreground: #eef2f8;
+      --muted-foreground: #8e9bb2;
+      --primary: #38bdf8;
+      --primary-foreground: #06131f;
+      --success: #22c55e;
+    }
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+    html, body {
+      width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
+      overscroll-behavior: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px; line-height: 1.4;
+      background-color: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: transparent; cursor: pointer; margin: 0; }
+    h1 { margin: 0; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .inset-y-0 { top: 0; bottom: 0; }
+    .left-3 { left: 0.75rem; }
+    .right-0 { right: 0; }
+    .right-3 { right: 0.75rem; }
+    .right-20 { right: 5rem; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-x-2\.5 { column-gap: 0.625rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-y-0\.5 { row-gap: 0.125rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-80 { width: 20rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .min-w-0 { min-width: 0; }
+    .min-h-0 { min-height: 0; }
+    .max-w-full { max-width: 100%; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-xs { max-width: 20rem; }
+    .max-w-\[90vw\] { max-width: 90vw; }
+    .p-1 { padding: 0.25rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .select-none { -webkit-user-select: none; user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-l { border-left-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--primary\)\]\/50 { border-color: rgba(56, 189, 248, 0.5); }
+    .border-\[var\(--primary\)\]\/60 { border-color: rgba(56, 189, 248, 0.6); }
+    .bg-transparent { background-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--background\)\]\/60 { background-color: rgba(11, 14, 20, 0.6); }
+    .bg-\[var\(--background\)\]\/80 { background-color: rgba(11, 14, 20, 0.8); }
+    .bg-\[var\(--background\)\]\/95 { background-color: rgba(11, 14, 20, 0.95); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--card\)\]\/90 { background-color: rgba(18, 23, 34, 0.90); }
+    .bg-\[var\(--card\)\]\/95 { background-color: rgba(18, 23, 34, 0.95); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--primary\)\]\/10 { background-color: rgba(56, 189, 248, 0.12); }
+    .bg-\[var\(--primary\)\]\/15 { background-color: rgba(56, 189, 248, 0.16); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .opacity-55 { opacity: 0.55; }
+    .shadow { box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    .shadow-xl { box-shadow: 0 16px 32px rgba(0,0,0,0.55); }
+    .shadow-2xl { box-shadow: 0 24px 48px rgba(0,0,0,0.65); }
+    .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .translate-x-full { transform: translateX(100%); }
+    .transition-all { transition: all 0.15s ease; }
+    .transition-colors { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+    .transition-opacity { transition: opacity 0.3s ease; }
+    .transition-transform { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:w-2\.5 { width: 0.625rem; }
+      .sm\:h-2\.5 { height: 0.625rem; }
+      .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+      .sm\:py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+      .sm\:py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:hidden { display: none; }
+      .lg\:right-auto { right: auto; }
+      .lg\:static { position: static; }
+      .lg\:translate-x-0 { transform: translateX(0); }
+      .lg\:w-80 { width: 20rem; }
+      .lg\:shadow-none { box-shadow: none; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:w-\[340px\] { width: 340px; }
+    }
+    canvas#glCanvas {
+      display: block; width: 100%; height: 100%;
+      cursor: grab; touch-action: none;
+      -webkit-user-select: none; user-select: none;
+    }
+    canvas#glCanvas:active { cursor: grabbing; }
+    input[type="range"] { accent-color: var(--primary); height: 24px; }
+    .panel-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .panel-scroll::-webkit-scrollbar-track { background: transparent; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased select-none">
+  <div class="relative w-full h-full flex flex-col lg:flex-row overflow-hidden">
+    <!-- 3D Viewport Area -->
+    <div class="relative flex-1 min-w-0 min-h-0 overflow-hidden">
+      <canvas id="glCanvas"></canvas>
+
+      <!-- Top-left HUD badge -->
+      <div class="pointer-events-none absolute left-3 right-20 lg:right-auto flex flex-wrap items-center gap-2 z-10" style="top: max(12px, env(safe-area-inset-top));">
+        <div class="pointer-events-auto bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-lg">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[var(--success)] shrink-0"></span>
+            <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-[var(--foreground)] truncate">ТРДД «АВРОРА-20K»</h1>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold whitespace-nowrap" id="hudTotalBadge">20 000</span>
+          </div>
+          <div class="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            <span>Видимо: <strong id="hudVisibleCount" class="text-[var(--foreground)]">20 000</strong></span>
+            <span class="hidden sm:inline">Треуг.: <strong id="hudTriCount" class="text-[var(--foreground)]">—</strong></span>
+            <span>FPS: <strong id="hudFps" class="text-[var(--foreground)]">60</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile drawer toggle -->
+      <button id="btnToggleDrawer" type="button" aria-label="Панель управления"
+        class="lg:hidden absolute right-3 z-20 bg-[var(--card)]/95 backdrop-blur-md border border-[var(--primary)]/50 text-[var(--foreground)] rounded-xl px-3 py-2 text-xs font-semibold shadow-lg active:scale-95 transition-transform"
+        style="top: max(12px, env(safe-area-inset-top));">
+        Пульт ☰
+      </button>
+
+      <!-- Bottom quick controls, inspector & camera presets -->
+      <div class="absolute left-3 right-3 lg:right-auto z-10 flex flex-col gap-1.5 sm:gap-2 pointer-events-none" style="bottom: max(12px, env(safe-area-inset-bottom));">
+        <!-- Part Inspector Toast (appears when user taps/clicks a part) -->
+        <div id="inspectorCard" class="hidden pointer-events-auto max-w-sm bg-[var(--card)]/95 backdrop-blur-md border border-[var(--primary)]/50 rounded-xl p-3 shadow-xl text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-mono text-[var(--primary)] font-semibold" id="inspSerial">#00001 / 20 000</div>
+              <div class="text-sm font-semibold text-[var(--foreground)] mt-0.5 truncate" id="inspName">—</div>
+            </div>
+            <button id="btnCloseInspector" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-1 rounded border border-[var(--border)] text-xs shrink-0">✕</button>
+          </div>
+          <div class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+            <div class="text-[var(--muted-foreground)]">Узел:</div>
+            <div class="text-[var(--foreground)] font-medium truncate" id="inspSubsystem">—</div>
+            <div class="text-[var(--muted-foreground)]">Материал:</div>
+            <div class="text-[var(--foreground)] font-medium truncate" id="inspMaterial">—</div>
+            <div class="text-[var(--muted-foreground)]">Кинематика:</div>
+            <div class="text-[var(--foreground)] font-medium truncate" id="inspMotion">—</div>
+            <div class="text-[var(--muted-foreground)]">Геометрия:</div>
+            <div class="text-[var(--foreground)] font-mono truncate" id="inspMesh">—</div>
+          </div>
+        </div>
+
+        <!-- Mobile thumb quick actions (hidden on desktop where right sidebar is open) -->
+        <div class="lg:hidden pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+          <button id="mobCutBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] text-[var(--foreground)] whitespace-nowrap shadow active:scale-95">Разрез: 115°</button>
+          <button id="mobExpBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] text-[var(--foreground)] whitespace-nowrap shadow active:scale-95">Разборка: 0%</button>
+          <button id="mobModeBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] text-[var(--foreground)] whitespace-nowrap shadow active:scale-95">PBR</button>
+          <span class="px-2 py-1 text-xs text-[var(--muted-foreground)] whitespace-nowrap">2 пальца — зум</span>
+        </div>
+
+        <!-- Camera preset bar -->
+        <div class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-0.5">
+          <div class="flex items-center gap-1 bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-xl p-1 shadow-lg whitespace-nowrap">
+            <button data-cam="hero" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Общий 3/4</button>
+            <button data-cam="fan" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Вентилятор</button>
+            <button data-cam="core" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Камера сгорания</button>
+            <button data-cam="gearbox" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Редуктор</button>
+            <button data-cam="exhaust" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Сопло</button>
+            <button data-cam="top" class="cam-btn px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Сверху</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="loadingOverlay" class="absolute inset-0 z-30 flex items-center justify-center bg-[var(--background)]/95 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 max-w-xs w-full text-center shadow-2xl">
+          <div class="text-sm font-semibold text-[var(--foreground)]">Сборка 20 000 деталей…</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1" id="loadingStage">Генерация параметрических узлов</div>
+          <div class="mt-3 w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="loadingBar" class="h-full bg-[var(--primary)] transition-all duration-150" style="width: 15%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Control & BOM Sidebar -->
+    <aside id="controlDrawer"
+      class="fixed inset-y-0 right-0 z-20 w-80 max-w-[90vw] translate-x-full lg:translate-x-0 lg:static lg:w-80 xl:w-[340px] flex flex-col bg-[var(--card)] border-l border-[var(--border)] transition-transform duration-200 overflow-hidden shadow-2xl lg:shadow-none">
+      <!-- Sidebar Header -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Инженерный пульт CAD</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Клик по детали — инспектор • ПКМ — сдвиг</div>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="lg:hidden px-2 py-1 rounded-lg border border-[var(--border)] text-xs text-[var(--foreground)]">✕</button>
+      </div>
+
+      <!-- Scrollable Controls + BOM -->
+      <div class="flex-1 overflow-y-auto panel-scroll p-4 space-y-4">
+        <!-- Sliders Section -->
+        <div class="space-y-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <label for="sldCutaway" class="font-medium text-[var(--foreground)]">Разрез корпуса (Cutaway)</label>
+              <span id="valCutaway" class="font-mono tabular-nums text-[var(--primary)] font-semibold">115°</span>
+            </div>
+            <input id="sldCutaway" type="range" min="0" max="240" step="1" value="115" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <label for="sldExplode" class="font-medium text-[var(--foreground)]">Разборка (Exploded View)</label>
+              <span id="valExplode" class="font-mono tabular-nums text-[var(--primary)] font-semibold">0%</span>
+            </div>
+            <input id="sldExplode" type="range" min="0" max="100" step="1" value="0" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <label for="sldThrottle" class="font-medium text-[var(--foreground)]">Тяга / Обороты (N1 / N2)</label>
+              <span id="valThrottle" class="font-mono tabular-nums text-[var(--primary)] font-semibold">65%</span>
+            </div>
+            <input id="sldThrottle" type="range" min="0" max="100" step="1" value="65" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Render Mode & Quick Actions -->
+        <div class="space-y-2.5 pb-3 border-b border-[var(--border)]">
+          <div class="text-xs font-semibold text-[var(--foreground)]">Режим визуализации</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-mode="0" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Студия PBR</button>
+            <button data-mode="1" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">Чертёж CAD</button>
+            <button data-mode="2" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">Рентген</button>
+            <button data-mode="3" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">Термокарта</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button id="btnAutoOrbit" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)]">Автооблёт: ВКЛ</button>
+            <button id="btnResetView" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">Сбросить вид</button>
+          </div>
+        </div>
+
+        <!-- Bill of Materials (10 Subsystems = 20,000 exact parts) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-semibold text-[var(--foreground)]">Спецификация узлов (BOM)</div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button id="btnShowAll" type="button" class="text-[var(--primary)] hover:underline">Все</button>
+              <span class="text-[var(--muted-foreground)]">/</span>
+              <button id="btnSoloCore" type="button" class="text-[var(--primary)] hover:underline">Только роторы</button>
+            </div>
+          </div>
+          <div id="bomList" class="space-y-1"></div>
+        </div>
+      </div>
+
+      <!-- Footer Export Bar -->
+      <div class="p-3 border-t border-[var(--border)] bg-[var(--background)]/60 shrink-0 space-y-1.5">
+        <button id="btnExportGlb" type="button"
+          class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+          <span>Скачать 3D модель (.GLB / glTF 2.0)</span>
+        </button>
+        <div id="exportStatus" class="text-center text-xs text-[var(--muted-foreground)]">10 сборок • 20 000 параметрических деталей</div>
+      </div>
+    </aside>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ============================================================================
+  // 1. MATERIAL & SUBSYSTEM DEFINITIONS
+  // ============================================================================
+  const SUBSYSTEMS = [
+    { id: 0, key: 'intake_fan',        name: 'Воздухозаборник и вентилятор',   target: 2600, color: '#60a5fa' },
+    { id: 1, key: 'lp_booster',        name: 'Компрессор НД (3 ступени)',      target: 1750, color: '#38bdf8' },
+    { id: 2, key: 'hp_compressor',     name: 'Компрессор ВД (8 ступеней + VSV)', target: 4200, color: '#22d3ee' },
+    { id: 3, key: 'combustor',         name: 'Кольцевая камера сгорания',      target: 2150, color: '#f97316' },
+    { id: 4, key: 'turbines',          name: 'Турбины ВД и НД (7 ступеней)',   target: 3300, color: '#a78bfa' },
+    { id: 5, key: 'shafts_bearings',   name: 'Соосные валы и подшипники',      target: 1050, color: '#e2e8f0' },
+    { id: 6, key: 'accessory_gearbox', name: 'Коробка приводов и радиаторы',   target: 1450, color: '#fbbf24' },
+    { id: 7, key: 'exhaust_nozzle',    name: 'Смеситель и шевронное сопло',    target: 1200, color: '#818cf8' },
+    { id: 8, key: 'plumbing_fadec',    name: 'Трубопроводы, жгуты и FADEC',    target: 1100, color: '#fb7185' },
+    { id: 9, key: 'nacelle_pylon',     name: 'Гондола CFRP и пилон крыла',     target: 1200, color: '#94a3b8' },
+  ];
+
+  // PBR material presets: [r, g, b, metallic, roughness, emissive, label]
+  const MAT = {
+    TI_BRUSHED:   [0.68, 0.72, 0.77, 0.93, 0.23, 0.0, 'Титановый сплав Ti-6Al-4V'],
+    TI_DARK:      [0.37, 0.41, 0.47, 0.88, 0.30, 0.0, 'Титан термообработанный'],
+    CARBON:       [0.14, 0.16, 0.19, 0.18, 0.36, 0.0, 'Углепластик CFRP'],
+    CHROME:       [0.88, 0.91, 0.95, 0.98, 0.10, 0.0, 'Хромоникелевая сталь 300M'],
+    STEEL_MACH:   [0.58, 0.62, 0.67, 0.91, 0.27, 0.0, 'Нержавеющая сталь 17-4PH'],
+    INCONEL:      [0.48, 0.43, 0.47, 0.92, 0.25, 0.0, 'Жаропрочный Инконель 718'],
+    INCONEL_BLUE: [0.40, 0.47, 0.62, 0.94, 0.19, 0.0, 'Термосиний Инконель 625'],
+    NICKEL_GOLD:  [0.80, 0.66, 0.40, 0.94, 0.21, 0.0, 'Монокристаллический CMSX-4 / бронза'],
+    BRASS_GEAR:   [0.85, 0.68, 0.30, 0.95, 0.18, 0.0, 'Бронза шестерёнчатая БрАЖ'],
+    COPPER:       [0.86, 0.47, 0.27, 0.93, 0.22, 0.0, 'Медно-никелевый сплав'],
+    ANO_BLUE:     [0.14, 0.48, 0.90, 0.84, 0.22, 0.0, 'Анодированный алюминий (синий)'],
+    ANO_RED:      [0.84, 0.18, 0.16, 0.80, 0.25, 0.0, 'Анодированный сплав (красный)'],
+    CERAMIC_TBC:  [0.80, 0.75, 0.66, 0.10, 0.56, 0.0, 'Керамика ZrO2 (ТЗП)'],
+    ALU_SATIN:    [0.75, 0.79, 0.83, 0.86, 0.29, 0.0, 'Авиационный алюминий 7075-T6'],
+    PLASMA_FIRE:  [1.00, 0.22, 0.02, 0.00, 0.36, 1.45, 'Плазменный факел (1650 °C)'],
+    PLASMA_CORE:  [1.00, 0.44, 0.06, 0.00, 0.30, 1.85, 'Ядро плазменного фронта (1800 °C)'],
+    TURBINE_HOT:  [0.92, 0.42, 0.16, 0.85, 0.24, 0.34, 'Охлаждаемый сплав Rene N5'],
+  };
+
+  const MESH_NAMES = [
+    'Аэродинамическая лопатка (Airfoil)',
+    'Зубчатая шестерня (16 зубьев)',
+    'Шестигранный болт с шайбой',
+    'Фланцевое кольцо / обойма',
+    'Прецизионный цилиндр / вал',
+    'Изогнутый патрубок 90°',
+    'Фрезерованный блок с фаской',
+    'Конический обтекатель / раструб',
+    'Прецизионный шар / заклёпка',
+    'Шевронный лепесток сопла',
+    'Тороидальный коллектор / кольцо',
+    'Акустическая сотовая ячейка',
+    'Двутавровая балка (I-Beam)',
+    'Криволинейная панель корпуса (15°)',
+  ];
+
+  // ============================================================================
+  // 2. MATH & QUATERNION HELPERS
+  // ============================================================================
+  const PI = Math.PI;
+  const TAU = Math.PI * 2;
+
+  function qIdentity() { return [0, 0, 0, 1]; }
+  function qAxisAngle(ax, ay, az, rad) {
+    const len = Math.hypot(ax, ay, az) || 1;
+    const s = Math.sin(rad * 0.5) / len;
+    return [ax * s, ay * s, az * s, Math.cos(rad * 0.5)];
+  }
+  function qMul(a, b) {
+    return [
+      a[3]*b[0] + a[0]*b[3] + a[1]*b[2] - a[2]*b[1],
+      a[3]*b[1] - a[0]*b[2] + a[1]*b[3] + a[2]*b[0],
+      a[3]*b[2] + a[0]*b[1] - a[1]*b[0] + a[2]*b[3],
+      a[3]*b[3] - a[0]*b[0] - a[1]*b[1] - a[2]*b[2],
+    ];
+  }
+  function qRotVec(q, vx, vy, vz) {
+    const tx = 2 * (q[1] * vz - q[2] * vy);
+    const ty = 2 * (q[2] * vx - q[0] * vz);
+    const tz = 2 * (q[0] * vy - q[1] * vx);
+    return [
+      vx + q[3] * tx + (q[1] * tz - q[2] * ty),
+      vy + q[3] * ty + (q[2] * tx - q[0] * tz),
+      vz + q[3] * tz + (q[0] * ty - q[1] * tx),
+    ];
+  }
+  function qFromTwoVectors(fx, fy, fz, tx, ty, tz) {
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    const tl = Math.hypot(tx, ty, tz) || 1;
+    const ax = fx/fl, ay = fy/fl, az = fz/fl;
+    const bx = tx/tl, by = ty/tl, bz = tz/tl;
+    const dot = ax*bx + ay*by + az*bz;
+    if (dot > 0.99999) return [0, 0, 0, 1];
+    if (dot < -0.99999) {
+      let cx = 0, cy = 1, cz = 0;
+      if (Math.abs(ay) > 0.9) { cx = 1; cy = 0; }
+      const rx = ay*cz - az*cy, ry = az*cx - ax*cz, rz = ax*cy - ay*cx;
+      return qAxisAngle(rx, ry, rz, PI);
+    }
+    const cx = ay*bz - az*by, cy = az*bx - ax*bz, cz = ax*by - ay*bx;
+    const w = 1 + dot;
+    const l = Math.hypot(cx, cy, cz, w) || 1;
+    return [cx/l, cy/l, cz/l, w/l];
+  }
+  function qAlignX(dx, dy, dz) { return qFromTwoVectors(1, 0, 0, dx, dy, dz); }
+  function qAlignY(dx, dy, dz) { return qFromTwoVectors(0, 1, 0, dx, dy, dz); }
+
+  function mat4Perspective(fov, aspect, near, far) {
+    const f = 1.0 / Math.tan(fov * 0.5);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0,
+    ]);
+  }
+  function mat4LookAt(eye, target, up) {
+    let zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx/=zl; zy/=zl; zz/=zl;
+    let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx/=xl; xy/=xl; xz/=xl;
+    let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+      -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+      -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
+      1,
+    ]);
+  }
+  function mat4Mul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c*4+r] = a[0*4+r]*b[c*4+0] + a[1*4+r]*b[c*4+1] + a[2*4+r]*b[c*4+2] + a[3*4+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+
+  // ============================================================================
+  // 3. PROCEDURAL 3D MESH ARCHETYPES (14 HIGH-DETAIL MECHANICAL MESHES)
+  // ============================================================================
+  function createMeshBuilder() {
+    const pos = [];
+    const norm = [];
+    const idx = [];
+    function addTriFlat(a, b, c) {
+      const ux = b[0]-a[0], uy = b[1]-a[1], uz = b[2]-a[2];
+      const vx = c[0]-a[0], vy = c[1]-a[1], vz = c[2]-a[2];
+      let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx/=nl; ny/=nl; nz/=nl;
+      const base = pos.length / 3;
+      pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]);
+      norm.push(nx,ny,nz, nx,ny,nz, nx,ny,nz);
+      idx.push(base, base+1, base+2);
+    }
+    function addQuadFlat(a, b, c, d) {
+      addTriFlat(a, b, c);
+      addTriFlat(a, c, d);
+    }
+    function addVert(x, y, z, nx, ny, nz) {
+      const i = pos.length / 3;
+      pos.push(x, y, z);
+      const l = Math.hypot(nx, ny, nz) || 1;
+      norm.push(nx/l, ny/l, nz/l);
+      return i;
+    }
+    function addIdx(a, b, c) { idx.push(a, b, c); }
+    function finalize() {
+      return {
+        positions: new Float32Array(pos),
+        normals: new Float32Array(norm),
+        indices: new Uint16Array(idx),
+        triCount: idx.length / 3,
+      };
+    }
+    return { addTriFlat, addQuadFlat, addVert, addIdx, finalize };
+  }
+
+  // Mesh 0: Twisted, cambered aerospace airfoil blade (Y in [0,1], X chord, Z thickness)
+  function buildAirfoilMesh() {
+    const mb = createMeshBuilder();
+    const spanSteps = 5;
+    const profilePts = [
+      [-0.50,  0.00], [-0.36,  0.085], [-0.14,  0.115], [0.14,  0.092], [0.38,  0.045], [0.50,  0.00],
+      [0.36, -0.020], [0.12, -0.025], [-0.15, -0.032], [-0.38, -0.042]
+    ];
+    const P = profilePts.length;
+    const rings = [];
+    for (let s = 0; s <= spanSteps; s++) {
+      const t = s / spanSteps;
+      const y = t;
+      const twist = -0.35 + t * 0.72; // realistic root-to-tip airfoil twist
+      const chordScale = 1.0 - t * 0.14;
+      const thickScale = 1.0 - t * 0.35;
+      const sweepX = Math.sin(t * PI) * 0.08;
+      const ct = Math.cos(twist), st = Math.sin(twist);
+      const ring = [];
+      for (let i = 0; i < P; i++) {
+        const px = profilePts[i][0] * chordScale;
+        const pz = profilePts[i][1] * thickScale;
+        const rx = px * ct - pz * st + sweepX;
+        const rz = px * st + pz * ct;
+        ring.push([rx, y, rz]);
+      }
+      rings.push(ring);
+    }
+    // Smooth side skin
+    const gridIdx = [];
+    for (let s = 0; s <= spanSteps; s++) {
+      const row = [];
+      for (let i = 0; i < P; i++) {
+        const prev = rings[s][(i - 1 + P) % P];
+        const next = rings[s][(i + 1) % P];
+        const tx = next[0] - prev[0], tz = next[2] - prev[2];
+        // Outward normal in XZ plane
+        const nx = tz, nz = -tx;
+        const p = rings[s][i];
+        row.push(mb.addVert(p[0], p[1], p[2], nx, 0, nz));
+      }
+      gridIdx.push(row);
+    }
+    for (let s = 0; s < spanSteps; s++) {
+      for (let i = 0; i < P; i++) {
+        const j = (i + 1) % P;
+        mb.addIdx(gridIdx[s][i], gridIdx[s][j], gridIdx[s+1][j]);
+        mb.addIdx(gridIdx[s][i], gridIdx[s+1][j], gridIdx[s+1][i]);
+      }
+    }
+    // Tip & root caps
+    const topCenter = [0, 1, 0];
+    const botCenter = [0, 0, 0];
+    for (let i = 0; i < P; i++) {
+      const j = (i + 1) % P;
+      mb.addTriFlat(topCenter, rings[spanSteps][i], rings[spanSteps][j]);
+      mb.addTriFlat(botCenter, rings[0][j], rings[0][i]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 1: 16-tooth involute-profile spur gear (axle along X, radius 0.5)
+  function buildSpurGearMesh() {
+    const mb = createMeshBuilder();
+    const teeth = 16;
+    const rRoot = 0.39, rTip = 0.50, rHub = 0.16;
+    const hx = 0.5;
+    const pts = [];
+    for (let t = 0; t < teeth; t++) {
+      const a0 = (t / teeth) * TAU;
+      const da = TAU / teeth;
+      pts.push([rRoot * Math.cos(a0 + da * 0.00), rRoot * Math.sin(a0 + da * 0.00)]);
+      pts.push([rTip  * Math.cos(a0 + da * 0.22), rTip  * Math.sin(a0 + da * 0.22)]);
+      pts.push([rTip  * Math.cos(a0 + da * 0.48), rTip  * Math.sin(a0 + da * 0.48)]);
+      pts.push([rRoot * Math.cos(a0 + da * 0.70), rRoot * Math.sin(a0 + da * 0.70)]);
+    }
+    const N = pts.length;
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      const p0 = pts[i], p1 = pts[j];
+      // Outer tooth face
+      mb.addQuadFlat([-hx, p0[0], p0[1]], [-hx, p1[0], p1[1]], [hx, p1[0], p1[1]], [hx, p0[0], p0[1]]);
+      // Front & rear annular web faces to hub
+      const a0 = Math.atan2(p0[1], p0[0]);
+      const a1 = Math.atan2(p1[1], p1[0]);
+      const h0 = [rHub * Math.cos(a0), rHub * Math.sin(a0)];
+      const h1 = [rHub * Math.cos(a1), rHub * Math.sin(a1)];
+      mb.addQuadFlat([hx, h0[0], h0[1]], [hx, p0[0], p0[1]], [hx, p1[0], p1[1]], [hx, h1[0], h1[1]]);
+      mb.addQuadFlat([-hx, h1[0], h1[1]], [-hx, p1[0], p1[1]], [-hx, p0[0], p0[1]], [-hx, h0[0], h0[1]]);
+      // Inner bore
+      mb.addQuadFlat([hx, h0[0], h0[1]], [hx, h1[0], h1[1]], [-hx, h1[0], h1[1]], [-hx, h0[0], h0[1]]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 2: Precision Hex Bolt + Washer + Shank (axle along Y)
+  function buildHexBoltMesh() {
+    const mb = createMeshBuilder();
+    const hex = 6;
+    const rHead = 0.50, rWash = 0.64, rShank = 0.26;
+    const yTop = 0.48, yHeadBot = 0.06, yWashBot = -0.06, yShankBot = -0.75;
+    for (let i = 0; i < hex; i++) {
+      const a0 = (i / hex) * TAU, a1 = ((i + 1) / hex) * TAU;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      // Hex head sides + top chamfer
+      mb.addQuadFlat([rHead*c0, yHeadBot, rHead*s0], [rHead*c1, yHeadBot, rHead*s1], [rHead*c1, yTop*0.85, rHead*s1], [rHead*c0, yTop*0.85, rHead*s0]);
+      mb.addQuadFlat([rHead*c0, yTop*0.85, rHead*s0], [rHead*c1, yTop*0.85, rHead*s1], [rHead*0.76*c1, yTop, rHead*0.76*s1], [rHead*0.76*c0, yTop, rHead*0.76*s0]);
+      mb.addTriFlat([0, yTop, 0], [rHead*0.76*c0, yTop, rHead*0.76*s0], [rHead*0.76*c1, yTop, rHead*0.76*s1]);
+      // Washer flange
+      mb.addQuadFlat([rWash*c0, yWashBot, rWash*s0], [rWash*c1, yWashBot, rWash*s1], [rWash*c1, yHeadBot, rWash*s1], [rWash*c0, yHeadBot, rWash*s0]);
+      mb.addQuadFlat([rHead*c0, yHeadBot, rHead*s0], [rWash*c0, yHeadBot, rWash*s0], [rWash*c1, yHeadBot, rWash*s1], [rHead*c1, yHeadBot, rHead*s1]);
+      // Shank
+      mb.addQuadFlat([rShank*c0, yShankBot, rShank*s0], [rShank*c1, yShankBot, rShank*s1], [rShank*c1, yWashBot, rShank*s1], [rShank*c0, yWashBot, rShank*s0]);
+      mb.addTriFlat([0, yShankBot, 0], [rShank*c1, yShankBot, rShank*s1], [rShank*c0, yShankBot, rShank*s0]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 3: Hollow Precision Flange Ring / Drum (axle along X, rOuter=0.5, rInner=0.41)
+  function buildFlangeRingMesh() {
+    const mb = createMeshBuilder();
+    const seg = 36;
+    const ro = 0.50, ri = 0.41, hx = 0.50;
+    const outFront = [], outBack = [], inFront = [], inBack = [];
+    for (let i = 0; i < seg; i++) {
+      const a = (i / seg) * TAU;
+      const c = Math.cos(a), s = Math.sin(a);
+      outFront.push(mb.addVert(hx, ro*c, ro*s, 0, c, s));
+      outBack.push(mb.addVert(-hx, ro*c, ro*s, 0, c, s));
+      inFront.push(mb.addVert(hx, ri*c, ri*s, 0, -c, -s));
+      inBack.push(mb.addVert(-hx, ri*c, ri*s, 0, -c, -s));
+    }
+    for (let i = 0; i < seg; i++) {
+      const j = (i + 1) % seg;
+      mb.addIdx(outBack[i], outBack[j], outFront[j]);
+      mb.addIdx(outBack[i], outFront[j], outFront[i]);
+      mb.addIdx(inFront[i], inFront[j], inBack[j]);
+      mb.addIdx(inFront[i], inBack[j], inBack[i]);
+      // End caps
+      const a0 = (i / seg) * TAU, a1 = (j / seg) * TAU;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      mb.addQuadFlat([hx, ri*c0, ri*s0], [hx, ro*c0, ro*s0], [hx, ro*c1, ro*s1], [hx, ri*c1, ri*s1]);
+      mb.addQuadFlat([-hx, ro*c0, ro*s0], [-hx, ri*c0, ri*s0], [-hx, ri*c1, ri*s1], [-hx, ro*c1, ro*s1]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 4: Smooth Cylinder Rod with End Caps (axle along X, r=0.5, x in [-0.5,0.5])
+  function buildCylinderMesh() {
+    const mb = createMeshBuilder();
+    const seg = 16;
+    const r = 0.5, hx = 0.5;
+    const fRing = [], bRing = [];
+    for (let i = 0; i < seg; i++) {
+      const a = (i / seg) * TAU;
+      const c = Math.cos(a), s = Math.sin(a);
+      fRing.push(mb.addVert(hx, r*c, r*s, 0, c, s));
+      bRing.push(mb.addVert(-hx, r*c, r*s, 0, c, s));
+    }
+    const fCenter = mb.addVert(hx, 0, 0, 1, 0, 0);
+    const bCenter = mb.addVert(-hx, 0, 0, -1, 0, 0);
+    const fCap = [], bCap = [];
+    for (let i = 0; i < seg; i++) {
+      const a = (i / seg) * TAU;
+      const c = Math.cos(a), s = Math.sin(a);
+      fCap.push(mb.addVert(hx, r*c, r*s, 1, 0, 0));
+      bCap.push(mb.addVert(-hx, r*c, r*s, -1, 0, 0));
+    }
+    for (let i = 0; i < seg; i++) {
+      const j = (i + 1) % seg;
+      mb.addIdx(bRing[i], bRing[j], fRing[j]);
+      mb.addIdx(bRing[i], fRing[j], fRing[i]);
+      mb.addIdx(fCenter, fCap[i], fCap[j]);
+      mb.addIdx(bCenter, bCap[j], bCap[i]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 5: Smooth 90-degree Elbow Pipe in XY plane
+  function buildCurvedPipeMesh() {
+    const mb = createMeshBuilder();
+    const steps = 10, radial = 10;
+    const R = 0.5, r = 0.17;
+    const rings = [];
+    for (let s = 0; s <= steps; s++) {
+      const theta = (s / steps) * (PI * 0.5);
+      const cx = Math.cos(theta) * R - R * 0.5;
+      const cy = Math.sin(theta) * R - R * 0.5;
+      const row = [];
+      for (let i = 0; i < radial; i++) {
+        const phi = (i / radial) * TAU;
+        const cp = Math.cos(phi), sp = Math.sin(phi);
+        const nx = Math.cos(theta) * cp;
+        const ny = Math.sin(theta) * cp;
+        const nz = sp;
+        row.push(mb.addVert(cx + nx * r, cy + ny * r, nz * r, nx, ny, nz));
+      }
+      rings.push(row);
+    }
+    for (let s = 0; s < steps; s++) {
+      for (let i = 0; i < radial; i++) {
+        const j = (i + 1) % radial;
+        mb.addIdx(rings[s][i], rings[s][j], rings[s+1][j]);
+        mb.addIdx(rings[s][i], rings[s+1][j], rings[s+1][i]);
+      }
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 6: Precision Chamfered Machined Block ([-0.5,0.5]^3)
+  function buildBeveledBoxMesh() {
+    const mb = createMeshBuilder();
+    const h = 0.5, b = 0.41;
+    // Six main faces (inset to b), plus 12 beveled edges
+    const faces = [
+      // +X
+      [[h,-b,-b],[h, b,-b],[h, b, b],[h,-b, b]],
+      // -X
+      [[-h,-b, b],[-h, b, b],[-h, b,-b],[-h,-b,-b]],
+      // +Y
+      [[-b, h,-b],[-b, h, b],[ b, h, b],[ b, h,-b]],
+      // -Y
+      [[-b,-h, b],[-b,-h,-b],[ b,-h,-b],[ b,-h, b]],
+      // +Z
+      [[-b,-b, h],[ b,-b, h],[ b, b, h],[-b, b, h]],
+      // -Z
+      [[ b,-b,-h],[-b,-b,-h],[-b, b,-h],[ b, b,-h]],
+    ];
+    for (const f of faces) mb.addQuadFlat(f[0], f[1], f[2], f[3]);
+    // 12 beveled chamfers connecting adjacent inset faces
+    const edges = [
+      // Top edges (+Y to +/-X, +/-Z)
+      [[ b, h,-b],[ b, h, b],[ h, b, b],[ h, b,-b]],
+      [[-b, h, b],[-b, h,-b],[-h, b,-b],[-h, b, b]],
+      [[-b, h, b],[ b, h, b],[ b, b, h],[-b, b, h]],
+      [[ b, h,-b],[-b, h,-b],[-b, b,-h],[ b, b,-h]],
+      // Bottom edges (-Y)
+      [[ b,-h, b],[ b,-h,-b],[ h,-b,-b],[ h,-b, b]],
+      [[-b,-h,-b],[-b,-h, b],[-h,-b, b],[-h,-b,-b]],
+      [[ b,-h, b],[-b,-h, b],[-b,-b, h],[ b,-b, h]],
+      [[-b,-h,-b],[ b,-h,-b],[ b,-b,-h],[-b,-b,-h]],
+      // Vertical edges (+/-X to +/-Z)
+      [[ h,-b, b],[ h, b, b],[ b, b, h],[ b,-b, h]],
+      [[ b,-b,-h],[ b, b,-h],[ h, b,-b],[ h,-b,-b]],
+      [[-b,-b, h],[-b, b, h],[-h, b, b],[-h,-b, b]],
+      [[-h,-b,-b],[-h, b,-b],[-b, b,-h],[-b,-b,-h]],
+    ];
+    for (const e of edges) mb.addQuadFlat(e[0], e[1], e[2], e[3]);
+    // 8 corner triangles
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const px = [sx*h, sy*b, sz*b];
+          const py = [sx*b, sy*h, sz*b];
+          const pz = [sx*b, sy*b, sz*h];
+          if (sx * sy * sz > 0) mb.addTriFlat(px, py, pz);
+          else mb.addTriFlat(px, pz, py);
+        }
+      }
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 7: Smooth Frustum Cone along X (rBack=0.5 at x=-0.5, rFront=0.12 at x=+0.5)
+  function buildConeFrustumMesh() {
+    const mb = createMeshBuilder();
+    const seg = 24;
+    const r0 = 0.50, r1 = 0.08, hx = 0.50;
+    const slope = (r0 - r1) / (2 * hx);
+    const back = [], front = [];
+    for (let i = 0; i < seg; i++) {
+      const a = (i / seg) * TAU;
+      const c = Math.cos(a), s = Math.sin(a);
+      back.push(mb.addVert(-hx, r0*c, r0*s, slope, c, s));
+      front.push(mb.addVert(hx, r1*c, r1*s, slope, c, s));
+    }
+    const bc = mb.addVert(-hx, 0, 0, -1, 0, 0);
+    const fc = mb.addVert(hx, 0, 0, 1, 0, 0);
+    for (let i = 0; i < seg; i++) {
+      const j = (i + 1) % seg;
+      mb.addIdx(back[i], back[j], front[j]);
+      mb.addIdx(back[i], front[j], front[i]);
+      const a0 = (i / seg) * TAU, a1 = (j / seg) * TAU;
+      mb.addTriFlat([-hx, 0, 0], [-hx, r0*Math.cos(a1), r0*Math.sin(a1)], [-hx, r0*Math.cos(a0), r0*Math.sin(a0)]);
+      mb.addTriFlat([ hx, 0, 0], [ hx, r1*Math.cos(a0), r1*Math.sin(a0)], [ hx, r1*Math.cos(a1), r1*Math.sin(a1)]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 8: Smooth Sphere (radius 0.5)
+  function buildSphereMesh() {
+    const mb = createMeshBuilder();
+    const rings = 8, segs = 12, r = 0.5;
+    const grid = [];
+    for (let y = 0; y <= rings; y++) {
+      const v = (y / rings) * PI;
+      const sv = Math.sin(v), cv = Math.cos(v);
+      const row = [];
+      for (let x = 0; x <= segs; x++) {
+        const u = (x / segs) * TAU;
+        const nx = sv * Math.cos(u), ny = cv, nz = sv * Math.sin(u);
+        row.push(mb.addVert(nx*r, ny*r, nz*r, nx, ny, nz));
+      }
+      grid.push(row);
+    }
+    for (let y = 0; y < rings; y++) {
+      for (let x = 0; x < segs; x++) {
+        mb.addIdx(grid[y][x], grid[y+1][x], grid[y+1][x+1]);
+        mb.addIdx(grid[y][x], grid[y+1][x+1], grid[y][x+1]);
+      }
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 9: Aerospace Serrated Chevron Exhaust Petal (extends along +X from 0 to 1)
+  function buildChevronMesh() {
+    const mb = createMeshBuilder();
+    const t = 0.06;
+    const p0o = [0, t, -0.5], p1o = [0, t, 0.5], p2o = [0.65, t*0.8, 0.24], p3o = [1.0, t*0.4, 0.0], p4o = [0.65, t*0.8, -0.24];
+    const p0i = [0,-t, -0.5], p1i = [0,-t, 0.5], p2i = [0.65,-t*0.8, 0.24], p3i = [1.0,-t*0.4, 0.0], p4i = [0.65,-t*0.8, -0.24];
+    // Top outer skin
+    mb.addQuadFlat(p0o, p4o, p2o, p1o);
+    mb.addTriFlat(p4o, p3o, p2o);
+    // Bottom inner skin
+    mb.addQuadFlat(p1i, p2i, p4i, p0i);
+    mb.addTriFlat(p2i, p3i, p4i);
+    // Thickness edges
+    const o = [p0o, p1o, p2o, p3o, p4o];
+    const inn = [p0i, p1i, p2i, p3i, p4i];
+    for (let i = 0; i < 5; i++) {
+      const j = (i + 1) % 5;
+      mb.addQuadFlat(o[i], inn[i], inn[j], o[j]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 10: Smooth Torus Ring in YZ plane (axle X, major=0.5, minor=0.038)
+  function buildTorusMesh() {
+    const mb = createMeshBuilder();
+    const major = 36, minor = 8;
+    const R = 0.5, r = 0.038;
+    const grid = [];
+    for (let i = 0; i <= major; i++) {
+      const u = (i / major) * TAU;
+      const cu = Math.cos(u), su = Math.sin(u);
+      const row = [];
+      for (let j = 0; j <= minor; j++) {
+        const v = (j / minor) * TAU;
+        const cv = Math.cos(v), sv = Math.sin(v);
+        const nx = sv;
+        const ny = cu * cv;
+        const nz = su * cv;
+        const px = r * sv;
+        const py = (R + r * cv) * cu;
+        const pz = (R + r * cv) * su;
+        row.push(mb.addVert(px, py, pz, nx, ny, nz));
+      }
+      grid.push(row);
+    }
+    for (let i = 0; i < major; i++) {
+      for (let j = 0; j < minor; j++) {
+        mb.addIdx(grid[i][j], grid[i+1][j], grid[i+1][j+1]);
+        mb.addIdx(grid[i][j], grid[i+1][j+1], grid[i][j+1]);
+      }
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 11: Hollow Hexagonal Acoustic Honeycomb Cell (axle Y)
+  function buildHoneycombMesh() {
+    const mb = createMeshBuilder();
+    const ro = 0.50, ri = 0.37, hy = 0.50;
+    for (let i = 0; i < 6; i++) {
+      const a0 = (i / 6) * TAU, a1 = ((i + 1) / 6) * TAU;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      mb.addQuadFlat([ro*c0, -hy, ro*s0], [ro*c1, -hy, ro*s1], [ro*c1, hy, ro*s1], [ro*c0, hy, ro*s0]);
+      mb.addQuadFlat([ri*c1, -hy, ri*s1], [ri*c0, -hy, ri*s0], [ri*c0, hy, ri*s0], [ri*c1, hy, ri*s1]);
+      mb.addQuadFlat([ri*c0, hy, ri*s0], [ro*c0, hy, ro*s0], [ro*c1, hy, ro*s1], [ri*c1, hy, ri*s1]);
+      mb.addQuadFlat([ro*c0, -hy, ro*s0], [ri*c0, -hy, ri*s0], [ri*c1, -hy, ri*s1], [ro*c1, -hy, ro*s1]);
+    }
+    return mb.finalize();
+  }
+
+  // Mesh 12: Structural I-Beam Truss Girder along X
+  function buildTrussBeamMesh() {
+    const mb = createMeshBuilder();
+    const hx = 0.5;
+    function box(y0, y1, z0, z1) {
+      mb.addQuadFlat([-hx,y0,z1],[ hx,y0,z1],[ hx,y1,z1],[-hx,y1,z1]);
+      mb.addQuadFlat([ hx,y0,z0],[-hx,y0,z0],[-hx,y1,z0],[ hx,y1,z0]);
+      mb.addQuadFlat([-hx,y1,z0],[-hx,y1,z1],[ hx,y1,z1],[ hx,y1,z0]);
+      mb.addQuadFlat([-hx,y0,z1],[-hx,y0,z0],[ hx,y0,z0],[ hx,y0,z1]);
+      mb.addQuadFlat([ hx,y0,z0],[ hx,y1,z0],[ hx,y1,z1],[ hx,y0,z1]);
+      mb.addQuadFlat([-hx,y0,z1],[-hx,y1,z1],[-hx,y1,z0],[-hx,y0,z0]);
+    }
+    box(0.30, 0.50, -0.38, 0.38);  // top flange
+    box(-0.50, -0.30, -0.38, 0.38); // bottom flange
+    box(-0.30, 0.30, -0.12, 0.12);  // center web
+    return mb.finalize();
+  }
+
+  // Mesh 13: Curved 15-degree Thickened Casing Arc Panel (centered at +Y, rOut=1.0, rIn=0.945, x in [-0.5, 0.5])
+  function buildShroudArcMesh() {
+    const mb = createMeshBuilder();
+    const segs = 4;
+    const halfA = (14.6 * PI / 180) * 0.5; // crisp 0.4-degree aerospace panel seam
+    const ro = 1.0, ri = 0.945, hx = 0.5;
+    const oF = [], oB = [], iF = [], iB = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = -halfA + (i / segs) * (2 * halfA);
+      const ca = Math.cos(a), sa = Math.sin(a);
+      oF.push(mb.addVert(hx, ro*ca, ro*sa, 0, ca, sa));
+      oB.push(mb.addVert(-hx, ro*ca, ro*sa, 0, ca, sa));
+      iF.push(mb.addVert(hx, ri*ca, ri*sa, 0, -ca, -sa));
+      iB.push(mb.addVert(-hx, ri*ca, ri*sa, 0, -ca, -sa));
+    }
+    for (let i = 0; i < segs; i++) {
+      mb.addIdx(oB[i], oB[i+1], oF[i+1]);
+      mb.addIdx(oB[i], oF[i+1], oF[i]);
+      mb.addIdx(iF[i], iF[i+1], iB[i+1]);
+      mb.addIdx(iF[i], iB[i+1], iB[i]);
+      // Front/rear axial edges
+      const a0 = -halfA + (i / segs) * (2 * halfA);
+      const a1 = -halfA + ((i + 1) / segs) * (2 * halfA);
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      mb.addQuadFlat([hx, ri*c0, ri*s0], [hx, ro*c0, ro*s0], [hx, ro*c1, ro*s1], [hx, ri*c1, ri*s1]);
+      mb.addQuadFlat([-hx, ro*c0, ro*s0], [-hx, ri*c0, ri*s0], [-hx, ri*c1, ri*s1], [-hx, ro*c1, ro*s1]);
+    }
+    // Side panel seam edges
+    const cL = Math.cos(-halfA), sL = Math.sin(-halfA);
+    const cR = Math.cos(halfA), sR = Math.sin(halfA);
+    mb.addQuadFlat([-hx, ri*cL, ri*sL], [-hx, ro*cL, ro*sL], [hx, ro*cL, ro*sL], [hx, ri*cL, ri*sL]);
+    mb.addQuadFlat([hx, ri*cR, ri*sR], [hx, ro*cR, ro*sR], [-hx, ro*cR, ro*sR], [-hx, ri*cR, ri*sR]);
+    return mb.finalize();
+  }
+
+  const MESH_BUILDERS = [
+    buildAirfoilMesh,      // 0
+    buildSpurGearMesh,     // 1
+    buildHexBoltMesh,      // 2
+    buildFlangeRingMesh,   // 3
+    buildCylinderMesh,     // 4
+    buildCurvedPipeMesh,   // 5
+    buildBeveledBoxMesh,   // 6
+    buildConeFrustumMesh,  // 7
+    buildSphereMesh,       // 8
+    buildChevronMesh,      // 9
+    buildTorusMesh,        // 10
+    buildHoneycombMesh,    // 11
+    buildTrussBeamMesh,    // 12
+    buildShroudArcMesh,    // 13
+  ];
+
+  // ============================================================================
+  // 4. PARAMETRIC 20,000-PART TURBOFAN ASSEMBLY GENERATOR
+  // ============================================================================
+  function buildTurbofan20000() {
+    const parts = []; // metadata + numeric transforms for picking & GLB export
+    const subCounts = new Int32Array(10);
+    const gearData = new Float32Array(18 * 4); // [pivotX, pivotY, pivotZ, speedRatio]
+
+    // Deterministic micro-variation for rich metallic realism
+    let rng = 133742;
+    function rand() {
+      rng = (rng * 1664525 + 1013904223) >>> 0;
+      return rng / 4294967296;
+    }
+
+    function addPart(meshId, px, py, pz, quat, sx, sy, sz, mat, subId, cuttable, ex, ey, ez, animCh, name) {
+      const jitter = (rand() - 0.5) * 0.035;
+      const r = Math.min(1, Math.max(0, mat[0] + jitter));
+      const g = Math.min(1, Math.max(0, mat[1] + jitter));
+      const b = Math.min(1, Math.max(0, mat[2] + jitter));
+      parts.push({
+        id: parts.length + 1,
+        meshId,
+        pos: [px, py, pz],
+        quat: quat || [0, 0, 0, 1],
+        scale: [sx, sy, sz],
+        color: [r, g, b],
+        metallic: mat[3],
+        roughness: Math.min(0.95, Math.max(0.06, mat[4] + (rand() - 0.5) * 0.04)),
+        emissive: mat[5],
+        matLabel: mat[6],
+        subId,
+        cuttable,
+        explode: [ex, ey, ez],
+        animCh,
+        name,
+      });
+      subCounts[subId]++;
+    }
+
+    // Helper: radial placement at angle theta around X-axis (y=R*cos(theta), z=R*sin(theta))
+    function addRadial(meshId, x, R, theta, localQ, sx, sy, sz, mat, subId, cuttable, exBase, radialExplode, animCh, name) {
+      const cy = Math.cos(theta), szn = Math.sin(theta);
+      const qx = qAxisAngle(1, 0, 0, theta);
+      const q = localQ ? qMul(qx, localQ) : qx;
+      addPart(
+        meshId,
+        x, R * cy, R * szn,
+        q, sx, sy, sz,
+        mat, subId, cuttable,
+        exBase, cy * radialExplode, szn * radialExplode,
+        animCh, name
+      );
+    }
+
+    // Helper: sleek aerodynamic nacelle outer radius along X [-6.0 .. +2.8]
+    function nacelleR(x) {
+      const t = Math.max(0, Math.min(1, (x + 6.0) / 8.8)); // 0 at intake lip, 1 at bypass chevron exit
+      if (t < 0.20) {
+        const u = t / 0.20;
+        return 2.74 + 0.24 * Math.sin(u * PI * 0.5);
+      }
+      if (t < 0.68) {
+        return 2.98;
+      }
+      const u = (t - 0.68) / 0.32;
+      return 2.98 - 0.52 * (u * u * (3 - 2 * u));
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 0: INTAKE COWL & WIDE-CHORD TITANIUM FAN (EXACTLY 2,600 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 0, EX = -4.6;
+      // 1. Nose spinner assembly (5 parts)
+      addPart(7, -5.58, 0, 0, qAxisAngle(0, 1, 0, PI), 1.32, 1.76, 1.76, MAT.TI_DARK, S, 0, EX-1.1, 0, 0, 1, 'Обтекатель кока вентилятора');
+      addPart(8, -6.22, 0, 0, qIdentity(), 0.17, 0.17, 0.17, MAT.CHROME, S, 0, EX-1.3, 0, 0, 1, 'Наконечник кока вентилятора');
+      addPart(10, -5.45, 0, 0, qIdentity(), 1.0, 1.12, 1.12, MAT.CHROME, S, 0, EX-1.15, 0, 0, 1, 'Спиральное балансировочное кольцо');
+      addPart(3, -5.00, 0, 0, qIdentity(), 0.18, 1.74, 1.74, MAT.TI_BRUSHED, S, 0, EX-0.9, 0, 0, 1, 'Шпангоут кока передний');
+      addPart(3, -5.32, 0, 0, qIdentity(), 0.14, 1.32, 1.32, MAT.STEEL_MACH, S, 0, EX-1.0, 0, 0, 1, 'Шпангоут кока внутренний');
+
+      // 2. Spinner retaining hex bolts & washers (2 rings x 24 bolts + 24 washers = 72)
+      for (let r = 0; r < 2; r++) {
+        const bx = r === 0 ? -4.96 : -5.34;
+        const bR = r === 0 ? 0.87 : 0.65;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(2, bx, bR, th, null, 0.045, 0.055, 0.045, MAT.CHROME, S, 0, EX-0.95, 0.15, 1, 'Болт крепления кока M8');
+        }
+      }
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        addRadial(3, -4.96, 0.86, th, qAxisAngle(0, 0, 1, PI*0.5), 0.018, 0.058, 0.058, MAT.ANO_BLUE, S, 0, EX-0.95, 0.12, 1, 'Контрящая шайба кока');
+      }
+
+      // 3. 24 Wide-Chord Swept Titanium Fan Blades (6 parts x 24 = 144)
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        const qPitch = qAxisAngle(0, 1, 0, 0.42);
+        addRadial(0, -4.55, 0.88, th, qPitch, 0.78, 1.62, 0.46, MAT.TI_BRUSHED, S, 0, EX-0.3, 0.25, 1, 'Широкохордная лопатка вентилятора');
+        addRadial(0, -4.58, 0.88, th, qMul(qPitch, qAxisAngle(0, 0, 1, 0.02)), 0.18, 1.61, 0.50, MAT.CHROME, S, 0, EX-0.32, 0.27, 1, 'Титановая окантовка передней кромки');
+        addRadial(6, -4.55, 0.87, th, qAxisAngle(0, 1, 0, 0.35), 0.68, 0.07, 0.17, MAT.TI_DARK, S, 0, EX-0.3, 0.12, 1, 'Полка корневой части лопатки');
+        addRadial(6, -4.55, 0.78, th, qAxisAngle(0, 1, 0, 0.35), 0.58, 0.11, 0.10, MAT.STEEL_MACH, S, 0, EX-0.3, 0.06, 1, 'Замок «ласточкин хвост»');
+        addRadial(4, -4.82, 0.81, th, null, 0.12, 0.032, 0.032, MAT.NICKEL_GOLD, S, 0, EX-0.4, 0.08, 1, 'Штифт фиксации лопатки передний');
+        addRadial(4, -4.28, 0.81, th, null, 0.12, 0.032, 0.032, MAT.NICKEL_GOLD, S, 0, EX-0.2, 0.08, 1, 'Штифт фиксации лопатки задний');
+      }
+
+      // 4. Fan hub disc, clamping rings, 48 tie-bolts, 48 lock nuts (= 99)
+      addPart(3, -4.55, 0, 0, qIdentity(), 0.76, 1.68, 1.68, MAT.TI_DARK, S, 0, EX-0.25, 0, 0, 1, 'Силовой титановый диск вентилятора');
+      addPart(3, -4.92, 0, 0, qIdentity(), 0.10, 1.56, 1.56, MAT.STEEL_MACH, S, 0, EX-0.45, 0, 0, 1, 'Переднее прижимное кольцо диска');
+      addPart(3, -4.18, 0, 0, qIdentity(), 0.10, 1.56, 1.56, MAT.STEEL_MACH, S, 0, EX-0.05, 0, 0, 1, 'Заднее стопорное кольцо диска');
+      for (let i = 0; i < 48; i++) {
+        const th = (i / 48) * TAU;
+        addRadial(2, -4.94, 0.64, th, qAxisAngle(0, 0, 1, PI*0.5), 0.038, 0.07, 0.038, MAT.CHROME, S, 0, EX-0.5, 0.05, 1, 'Стяжной болт диска вентилятора');
+        addRadial(2, -4.16, 0.64, th, qAxisAngle(0, 0, 1, -PI*0.5), 0.036, 0.045, 0.036, MAT.NICKEL_GOLD, S, 0, EX-0.02, 0.05, 1, 'Контргайка стяжного болта');
+      }
+
+      // 5. 44 Fan Exit Guide Vanes (OGVs) x 3 parts (= 132)
+      for (let i = 0; i < 44; i++) {
+        const th = (i / 44) * TAU;
+        addRadial(0, -3.32, 1.48, th, qAxisAngle(0, 1, 0, -0.22), 0.44, 1.02, 0.28, MAT.TI_BRUSHED, S, 1, EX+0.5, 0.35, 0, 'Спрямляющая лопатка второго контура (OGV)');
+        addRadial(6, -3.32, 1.47, th, null, 0.46, 0.05, 0.11, MAT.TI_DARK, S, 1, EX+0.5, 0.2, 0, 'Корневая опора OGV');
+        addRadial(6, -3.32, 2.50, th, null, 0.46, 0.06, 0.12, MAT.ALU_SATIN, S, 1, EX+0.5, 0.55, 0, 'Периферийный замок OGV');
+      }
+
+      // 6. Intake anti-ice lip double-skin arc panels (24 x 3 = 72)
+      for (let ring = 0; ring < 3; ring++) {
+        const lx = -5.92 + ring * 0.24;
+        const lR = 2.56 + ring * 0.06;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, lx, 0, th, null, 0.23, lR, lR, ring === 0 ? MAT.CHROME : MAT.TI_BRUSHED, S, 1, EX-0.8, 0.7, 0, 'Панель противообледенительной губы');
+        }
+      }
+
+      // 7. Acoustic Honeycomb Liner Array (12 axial rows x 72 cells = 864)
+      for (let row = 0; row < 12; row++) {
+        const ax = -5.66 + row * 0.14;
+        const aR = 2.50 + Math.sin((row / 11) * PI) * 0.06;
+        for (let i = 0; i < 72; i++) {
+          const th = ((i + (row % 2) * 0.5) / 72) * TAU;
+          addRadial(11, ax, aR, th, null, 0.12, 0.09, 0.12, row % 3 === 0 ? MAT.ALU_SATIN : MAT.TI_DARK, S, 1, EX-0.55, 0.55, 0, 'Звукопоглощающая сотовая ячейка');
+        }
+      }
+
+      // 8. Fan Containment Case Arc Panels (24 x 4 = 96) + Stiffening Ribs (24 x 5 = 120) (= 216)
+      for (let b = 0; b < 4; b++) {
+        const bx = -4.85 + b * 0.52;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.50, 2.72, 2.72, b === 0 || b === 1 ? MAT.TI_DARK : MAT.ALU_SATIN, S, 1, EX, 0.85, 0, 'Бронепанель локализации обрыва лопатки');
+        }
+      }
+      for (let r = 0; r < 5; r++) {
+        const rx = -5.10 + r * 0.52;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, rx, 0, th, null, 0.08, 2.82, 2.82, MAT.TI_BRUSHED, S, 1, EX, 0.95, 0, 'Силовое ребро жёсткости корпуса вентилятора');
+        }
+      }
+
+      // 9. Flange bolts & washers (6 rings x 72 bolts + 72 washers = 864)
+      const flangeXs = [-5.75, -5.10, -4.58, -4.06, -3.54, -3.02];
+      for (let f = 0; f < 6; f++) {
+        const fx = flangeXs[f];
+        const fR = f === 0 ? 2.66 : 2.83;
+        for (let i = 0; i < 72; i++) {
+          const th = (i / 72) * TAU;
+          addRadial(2, fx, fR, th, null, 0.036, 0.055, 0.036, MAT.CHROME, S, 1, EX, 1.05, 0, 'Фланцевый болт корпуса вентилятора');
+          addRadial(3, fx, fR - 0.01, th, qAxisAngle(0, 0, 1, PI*0.5), 0.015, 0.048, 0.048, MAT.NICKEL_GOLD, S, 1, EX, 1.02, 0, 'Шайба фланца вентилятора');
+        }
+      }
+
+      // 10. Longitudinal split-case flanges (2 sides x (22 bolts + 22 nuts + 5 dowels) = 98)
+      for (let side = 0; side < 2; side++) {
+        const th = side === 0 ? 0 : PI;
+        for (let i = 0; i < 22; i++) {
+          const sx = -5.05 + i * 0.095;
+          addRadial(2, sx, 2.84, th, null, 0.036, 0.06, 0.036, MAT.CHROME, S, 1, EX, 1.08, 0, 'Болт продольного разъёма корпуса');
+          addRadial(2, sx, 2.74, th, qAxisAngle(0, 0, 1, PI), 0.034, 0.04, 0.034, MAT.ANO_BLUE, S, 1, EX, 1.02, 0, 'Гайка продольного разъёма');
+        }
+        for (let d = 0; d < 5; d++) {
+          const dx = -4.90 + d * 0.44;
+          addRadial(4, dx, 2.79, th, qAxisAngle(0, 0, 1, PI*0.5), 0.09, 0.036, 0.036, MAT.ANO_RED, S, 1, EX, 1.05, 0, 'Контрольный установочный штифт');
+        }
+      }
+
+      // 11. Fan abradable rub-strip liner segments (34 parts)
+      for (let i = 0; i < 34; i++) {
+        const th = (i / 34) * TAU;
+        addRadial(6, -4.55, 2.57, th, null, 0.72, 0.045, 0.44, MAT.CERAMIC_TBC, S, 1, EX-0.05, 0.65, 0, 'Истираемое уплотнение тракта вентилятора');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 1: 3-STAGE LP BOOSTER COMPRESSOR (EXACTLY 1,750 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 1, EX = -2.7;
+      // 3 Rotor stages: 48, 54, 60 blades x 2 = 324
+      const rCounts = [48, 54, 60];
+      for (let st = 0; st < 3; st++) {
+        const sx = -3.72 + st * 0.42;
+        const rHub = 0.90 + st * 0.03;
+        const hBlade = 0.46 - st * 0.04;
+        const cnt = rCounts[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, sx, rHub, th, qAxisAngle(0, 1, 0, 0.36), 0.17, hBlade, 0.16, MAT.TI_BRUSHED, S, 0, EX + st*0.18, 0.05, 1, `Рабочая лопатка бустера КНД (ст. ${st+1})`);
+          addRadial(6, sx, rHub - 0.02, th, null, 0.18, 0.04, 0.075, MAT.TI_DARK, S, 0, EX + st*0.18, 0.02, 1, `Хвостовик лопатки КНД (ст. ${st+1})`);
+        }
+      }
+
+      // 3 Rotor discs + 3 spacer drums + 2 labyrinth seals + 72 tie-bolts = 80
+      for (let st = 0; st < 3; st++) {
+        const sx = -3.72 + st * 0.42;
+        const rHub = 0.90 + st * 0.03;
+        addPart(3, sx, 0, 0, qIdentity(), 0.18, rHub*2, rHub*2, MAT.STEEL_MACH, S, 0, EX + st*0.18, 0, 0, 1, `Диск ротора КНД (ст. ${st+1})`);
+        addPart(3, sx + 0.21, 0, 0, qIdentity(), 0.22, (rHub-0.06)*2, (rHub-0.06)*2, MAT.TI_DARK, S, 0, EX + st*0.18 + 0.08, 0, 0, 1, `Межступенчатая проставка КНД ${st+1}`);
+      }
+      addPart(10, -3.51, 0, 0, qIdentity(), 1.0, 1.72, 1.72, MAT.NICKEL_GOLD, S, 0, EX+0.1, 0, 0, 1, 'Лабиринтное уплотнение КНД переднее');
+      addPart(10, -3.09, 0, 0, qIdentity(), 1.0, 1.78, 1.78, MAT.NICKEL_GOLD, S, 0, EX+0.25, 0, 0, 1, 'Лабиринтное уплотнение КНД заднее');
+      for (let i = 0; i < 72; i++) {
+        const th = (i / 72) * TAU;
+        const bx = i < 36 ? -3.82 : -2.76;
+        addRadial(2, bx, 0.72, th, qAxisAngle(0, 0, 1, PI*0.5), 0.028, 0.055, 0.028, MAT.CHROME, S, 0, EX, 0.03, 1, 'Стяжной болт барабана КНД');
+      }
+
+      // 3 Stator stages: 56, 64, 72 vanes x 2 = 384
+      const sCounts = [56, 64, 72];
+      for (let st = 0; st < 3; st++) {
+        const sx = -3.51 + st * 0.42;
+        const rHub = 0.92 + st * 0.03;
+        const hVane = 0.45 - st * 0.04;
+        const cnt = sCounts[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, sx, rHub, th, qAxisAngle(0, 1, 0, -0.34), 0.15, hVane, 0.14, MAT.STEEL_MACH, S, 1, EX + st*0.18 + 0.1, 0.35, 0, `Направляющая лопатка статора КНД (ст. ${st+1})`);
+          addRadial(4, sx, rHub + hVane + 0.02, th, qAxisAngle(0, 0, 1, PI*0.5), 0.06, 0.028, 0.028, MAT.NICKEL_GOLD, S, 1, EX + st*0.18 + 0.1, 0.42, 0, `Цапфа статорной лопатки КНД`);
+        }
+      }
+
+      // Splitter nose & inner bypass duct panels (24 x 6 = 144)
+      for (let k = 0; k < 6; k++) {
+        const sx = -3.86 + k * 0.25;
+        const sR = 1.44 + k * 0.022;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, sx, 0, th, null, 0.24, sR, sR, k === 0 ? MAT.CHROME : MAT.TI_BRUSHED, S, 1, EX, 0.65, 0, 'Обечайка разделителя контуров');
+        }
+      }
+
+      // 12 Radial A-frame splitter struts x (1 strut + 2 clevises + 8 bolts = 11) = 132
+      for (let i = 0; i < 12; i++) {
+        const th = (i / 12) * TAU + PI / 12;
+        addRadial(12, -2.62, 1.98, th, qAxisAngle(0, 0, 1, PI*0.5), 1.02, 0.18, 0.09, MAT.TI_DARK, S, 1, EX+0.3, 0.55, 0, 'Силовая стойка промежуточного корпуса');
+        addRadial(6, -2.62, 1.50, th, null, 0.24, 0.08, 0.14, MAT.ALU_SATIN, S, 1, EX+0.3, 0.40, 0, 'Внутренняя проушина силовой стойки');
+        addRadial(6, -2.62, 2.46, th, null, 0.24, 0.08, 0.14, MAT.ALU_SATIN, S, 1, EX+0.3, 0.72, 0, 'Внешняя проушина силовой стойки');
+        for (let b = 0; b < 8; b++) {
+          const br = b < 4 ? 1.54 : 2.42;
+          const bx = -2.70 + (b % 4) * 0.055;
+          addRadial(2, bx, br, th, null, 0.028, 0.045, 0.028, MAT.CHROME, S, 1, EX+0.3, b < 4 ? 0.45 : 0.76, 0, 'Силовой болт крепления стойки');
+        }
+      }
+
+      // 12 Bleed-air variable valves x 5 parts = 60
+      for (let i = 0; i < 12; i++) {
+        const th = (i / 12) * TAU;
+        addRadial(6, -2.85, 1.44, th, qAxisAngle(0, 0, 1, 0.18), 0.18, 0.04, 0.16, MAT.ANO_RED, S, 1, EX+0.15, 0.72, 0, 'Створка клапана перепуска воздуха (VBV)');
+        addRadial(4, -2.76, 1.50, th, qAxisAngle(0, 0, 1, -0.3), 0.16, 0.022, 0.022, MAT.CHROME, S, 1, EX+0.15, 0.78, 0, 'Тяга привода клапана перепуска');
+        addRadial(4, -2.93, 1.44, th, qAxisAngle(0, 1, 0, PI*0.5), 0.18, 0.022, 0.022, MAT.NICKEL_GOLD, S, 1, EX+0.15, 0.72, 0, 'Ось шарнира клапана VBV');
+        addRadial(6, -2.93, 1.46, th + 0.04, null, 0.05, 0.05, 0.03, MAT.ALU_SATIN, S, 1, EX+0.15, 0.74, 0, 'Кронштейн VBV левый');
+        addRadial(6, -2.93, 1.46, th - 0.04, null, 0.05, 0.05, 0.03, MAT.ALU_SATIN, S, 1, EX+0.15, 0.74, 0, 'Кронштейн VBV правый');
+      }
+
+      // Booster casing (24x5=120) + flanges (24x4=96) + 330 bolts + 80 probes = 626
+      for (let r = 0; r < 5; r++) {
+        const bx = -3.76 + r * 0.30;
+        const bR = 1.42 - r * 0.015;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.28, bR, bR, MAT.TI_DARK, S, 1, EX, 0.55, 0, 'Панель статорного корпуса КНД');
+        }
+      }
+      for (let r = 0; r < 4; r++) {
+        const bx = -3.62 + r * 0.36;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.055, 1.46, 1.46, MAT.ALU_SATIN, S, 1, EX, 0.62, 0, 'Фланец корпуса КНД');
+        }
+      }
+      for (let i = 0; i < 330; i++) {
+        const ring = i % 5;
+        const idxInRing = Math.floor(i / 5);
+        const th = (idxInRing / 66) * TAU;
+        const bx = -3.82 + ring * 0.34;
+        addRadial(2, bx, 1.47, th, null, 0.025, 0.042, 0.025, MAT.CHROME, S, 1, EX, 0.68, 0, 'Болт крепления фланца КНД');
+      }
+      for (let i = 0; i < 80; i++) {
+        const row = i % 4;
+        const th = (Math.floor(i / 4) / 20) * TAU + 0.08;
+        const px = -3.68 + row * 0.34;
+        addRadial(4, px, 1.49, th, qAxisAngle(0, 0, 1, PI*0.5), 0.11, 0.022, 0.022, row % 2 === 0 ? MAT.ANO_BLUE : MAT.COPPER, S, 1, EX, 0.72, 0, 'Датчик полного давления/температуры P25');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 2: 8-STAGE HIGH-PRESSURE COMPRESSOR (EXACTLY 4,200 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 2, EX = -0.8;
+      // 8 HP Rotor stages (N2 spool, animCh = 2): 52,58,64,70,76,82,86,92 = 580 x 2 = 1160
+      const hpRotCounts = [52, 58, 64, 70, 76, 82, 86, 92];
+      for (let st = 0; st < 8; st++) {
+        const sx = -2.18 + st * 0.31;
+        const t = st / 7;
+        const rHub = 0.84 + t * 0.16;
+        const rTip = 1.29 - t * 0.07;
+        const hBlade = rTip - rHub;
+        const chord = 0.135 - t * 0.032;
+        const cnt = hpRotCounts[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, sx, rHub, th, qAxisAngle(0, 1, 0, -0.38), chord, hBlade, 0.11, st < 4 ? MAT.TI_BRUSHED : MAT.INCONEL, S, 0, EX + st*0.09, 0.03, 2, `Рабочая лопатка ротора КВД (ст. ${st+1})`);
+          addRadial(6, sx, rHub - 0.015, th, null, chord*1.05, 0.032, 0.048, MAT.STEEL_MACH, S, 0, EX + st*0.09, 0.01, 2, `Замок лопатки КВД (ст. ${st+1})`);
+        }
+      }
+
+      // 8 Blisk discs + 7 spacer drums + 7 labyrinth seals + 96 tie-bolts = 118
+      for (let st = 0; st < 8; st++) {
+        const sx = -2.18 + st * 0.31;
+        const rHub = 0.84 + (st / 7) * 0.16;
+        addPart(3, sx, 0, 0, qIdentity(), 0.12, rHub*2, rHub*2, st < 4 ? MAT.TI_DARK : MAT.INCONEL, S, 0, EX + st*0.09, 0, 0, 2, `Блиск ротора КВД (ст. ${st+1})`);
+        if (st < 7) {
+          addPart(3, sx + 0.155, 0, 0, qIdentity(), 0.18, (rHub-0.04)*2, (rHub-0.04)*2, MAT.STEEL_MACH, S, 0, EX + st*0.09 + 0.04, 0, 0, 2, `Проставочное кольцо КВД ${st+1}-${st+2}`);
+          addPart(10, sx + 0.155, 0, 0, qIdentity(), 1.0, (rHub+0.01)*2, (rHub+0.01)*2, MAT.NICKEL_GOLD, S, 0, EX + st*0.09 + 0.04, 0, 0, 2, `Ножевое уплотнение КВД ст. ${st+1}`);
+        }
+      }
+      for (let i = 0; i < 96; i++) {
+        const side = i < 48 ? -2.26 : 0.10;
+        const th = ((i % 48) / 48) * TAU;
+        addRadial(2, side, 0.68, th, qAxisAngle(0, 0, 1, PI*0.5), 0.025, 0.05, 0.025, MAT.CHROME, S, 0, EX, 0.02, 2, 'Стяжная шпилька ротора КВД');
+      }
+
+      // 8 HP Stator stages: 56,62,68,74,80,86,92,98 = 616 x 2 = 1232
+      const hpStatCounts = [56, 62, 68, 74, 80, 86, 92, 98];
+      for (let st = 0; st < 8; st++) {
+        const sx = -2.025 + st * 0.31;
+        const t = st / 7;
+        const rHub = 0.85 + t * 0.15;
+        const rTip = 1.29 - t * 0.07;
+        const hVane = rTip - rHub;
+        const chord = 0.12 - t * 0.026;
+        const cnt = hpStatCounts[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, sx, rHub, th, qAxisAngle(0, 1, 0, 0.34), chord, hVane, 0.10, MAT.STEEL_MACH, S, 1, EX + st*0.09 + 0.04, 0.28, 0, `Поворотная лопатка статора КВД (ст. ${st+1})`);
+          addRadial(4, sx, rTip + 0.02, th, qAxisAngle(0, 0, 1, PI*0.5), 0.055, 0.020, 0.020, MAT.NICKEL_GOLD, S, 1, EX + st*0.09 + 0.04, 0.36, 0, `Ось поворота лопатки VSV ст. ${st+1}`);
+        }
+      }
+
+      // Variable Stator Vane (VSV) External Mechanism = 800 parts!
+      // 5 unison rings (24 arcs each = 120) + 5x64 lever arms (320) + 5x64 pins (320) + 4x6 actuators (24) + 2x8 bellcranks (16)
+      for (let r = 0; r < 5; r++) {
+        const vx = -2.025 + r * 0.31;
+        const vR = 1.385 - r * 0.012;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, vx, 0, th, null, 0.052, vR, vR, MAT.ALU_SATIN, S, 1, EX + r*0.09, 0.58, 0, `Синхронизирующее кольцо VSV ст. ${r+1}`);
+        }
+        for (let i = 0; i < 64; i++) {
+          const th = (i / 64) * TAU;
+          addRadial(6, vx, vR - 0.04, th, qAxisAngle(0, 1, 0, 0.25), 0.085, 0.016, 0.022, MAT.BRASS_GEAR, S, 1, EX + r*0.09, 0.52, 0, `Рычаг поворота лопатки VSV`);
+          addRadial(8, vx + 0.03, vR, th, null, 0.024, 0.024, 0.024, MAT.CHROME, S, 1, EX + r*0.09, 0.60, 0, `Сферический шарнир кольца VSV`);
+        }
+      }
+      // 4 hydraulic VSV actuators x 6 = 24
+      for (let a = 0; a < 4; a++) {
+        const th = [0.45, -0.45, PI - 0.45, PI + 0.45][a];
+        addRadial(4, -1.65, 1.48, th, null, 0.85, 0.085, 0.085, MAT.ANO_BLUE, S, 1, EX, 0.78, 0, 'Гидроцилиндр привода VSV');
+        addRadial(4, -1.05, 1.48, th, null, 0.65, 0.042, 0.042, MAT.CHROME, S, 1, EX, 0.78, 0, 'Шток гидроцилиндра VSV');
+        addRadial(6, -2.08, 1.48, th, null, 0.09, 0.11, 0.11, MAT.TI_DARK, S, 1, EX, 0.78, 0, 'Передний кронштейн гидроцилиндра VSV');
+        addRadial(6, -0.75, 1.48, th, null, 0.09, 0.11, 0.11, MAT.TI_DARK, S, 1, EX, 0.78, 0, 'Задний кронштейн гидроцилиндра VSV');
+        addRadial(5, -1.96, 1.54, th, null, 0.09, 0.09, 0.09, MAT.COPPER, S, 1, EX, 0.82, 0, 'Штуцер высокого давления VSV');
+        addRadial(2, -1.25, 1.52, th, null, 0.03, 0.05, 0.03, MAT.ANO_RED, S, 1, EX, 0.82, 0, 'Датчик положения LVDT привода VSV');
+      }
+      // 2 torque-shaft bellcranks x 8 = 16
+      for (let c = 0; c < 2; c++) {
+        const th = c === 0 ? 0.08 : PI - 0.08;
+        addRadial(4, -1.35, 1.46, th, null, 1.65, 0.038, 0.038, MAT.CHROME, S, 1, EX, 0.74, 0, 'Торсионный вал синхронизации VSV');
+        for (let k = 0; k < 7; k++) {
+          const kx = -2.02 + k * 0.24;
+          addRadial(6, kx, 1.45, th, null, 0.05, 0.09, 0.04, MAT.NICKEL_GOLD, S, 1, EX, 0.74, 0, 'Качалка торсионного вала VSV');
+        }
+      }
+
+      // Split HPC casing (24x8=192) + stiffening flanges (24x8=192) + 506 bolts = 890
+      for (let b = 0; b < 8; b++) {
+        const bx = -2.14 + b * 0.31;
+        const bR = 1.33 - (b / 7) * 0.06;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.295, bR, bR, b % 2 === 0 ? MAT.TI_DARK : MAT.INCONEL, S, 1, EX, 0.45, 0, `Панель корпуса КВД (пояс ${b+1})`);
+          addRadial(13, bx + 0.15, 0, th, null, 0.042, bR + 0.045, bR + 0.045, MAT.STEEL_MACH, S, 1, EX, 0.50, 0, `Ребро жёсткости корпуса КВД ${b+1}`);
+        }
+      }
+      for (let i = 0; i < 506; i++) {
+        const ring = i % 9;
+        const idxR = Math.floor(i / 9);
+        const totalInRing = ring < 2 ? 57 : 56;
+        const th = (idxR / totalInRing) * TAU;
+        const bx = -2.26 + ring * 0.305;
+        const bR = 1.375 - (ring / 8) * 0.055;
+        addRadial(2, bx, bR, th, null, 0.022, 0.040, 0.022, MAT.CHROME, S, 1, EX, 0.54, 0, 'Болт корпуса высокого давления КВД');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 3: ANNULAR COMBUSTOR & FUEL INJECTION (EXACTLY 2,150 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 3, EX = +1.0;
+      // 1. Diffuser struts (24x2=48) + diffuser arc shells (24x2=48) = 96
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        addRadial(0, 0.46, 0.90, th, qAxisAngle(0, 1, 0, 0.08), 0.28, 0.36, 0.14, MAT.INCONEL, S, 1, EX-0.3, 0.25, 0, 'Стойка преддиффузора камеры сгорания');
+        addRadial(6, 0.46, 1.25, th, null, 0.26, 0.04, 0.08, MAT.STEEL_MACH, S, 1, EX-0.3, 0.32, 0, 'Опора диффузора');
+        addRadial(13, 0.48, 0, th, null, 0.32, 1.36, 1.36, MAT.INCONEL, S, 1, EX-0.3, 0.48, 0, 'Наружная обечайка диффузора');
+        addRadial(13, 0.48, 0, th, null, 0.32, 0.86, 0.86, MAT.TI_DARK, S, 0, EX-0.3, 0.12, 0, 'Внутренняя обечайка диффузора');
+      }
+
+      // 2. 24 TAPS Fuel Injectors x 11 parts = 264
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        addRadial(4, 0.72, 1.32, th, qAxisAngle(0, 0, 1, PI*0.5), 0.44, 0.048, 0.048, MAT.CHROME, S, 0, EX-0.1, 0.38, 0, 'Стойка топливной форсунки TAPS');
+        addRadial(5, 0.78, 1.07, th, qAxisAngle(0, 0, 1, -PI*0.5), 0.14, 0.14, 0.14, MAT.COPPER, S, 0, EX-0.1, 0.25, 0, 'Колено подвода топлива форсунки');
+        addRadial(6, 0.72, 1.50, th, null, 0.13, 0.04, 0.13, MAT.ALU_SATIN, S, 0, EX-0.1, 0.50, 0, 'Монтажный фланец форсунки');
+        for (let b = 0; b < 4; b++) {
+          const bOffX = (b % 2 === 0 ? -0.04 : 0.04);
+          const bOffA = (b < 2 ? -0.025 : 0.025);
+          addRadial(2, 0.72 + bOffX, 1.53, th + bOffA, null, 0.020, 0.036, 0.020, MAT.CHROME, S, 0, EX-0.1, 0.54, 0, 'Болт крепления форсунки');
+        }
+        addRadial(7, 0.88, 1.06, th, qAxisAngle(0, 1, 0, PI), 0.14, 0.17, 0.17, MAT.NICKEL_GOLD, S, 0, EX-0.05, 0.18, 0, 'Внешний завихритель форсунки');
+        addRadial(7, 0.85, 1.06, th, qAxisAngle(0, 1, 0, PI), 0.11, 0.11, 0.11, MAT.COPPER, S, 0, EX-0.05, 0.16, 0, 'Внутренний завихритель TAPS');
+        addRadial(8, 0.82, 1.06, th, null, 0.075, 0.075, 0.075, MAT.CHROME, S, 0, EX-0.05, 0.15, 0, 'Распылительная головка форсунки');
+        addRadial(3, 0.90, 1.06, th, null, 0.05, 0.20, 0.20, MAT.CERAMIC_TBC, S, 0, EX-0.05, 0.20, 0, 'Жаропрочный тепловой экран горелки');
+      }
+
+      // 3. Outer Combustor Flame Liner (8 rows x 48 ceramic thermal shingle tiles = 384)
+      for (let r = 0; r < 8; r++) {
+        const lx = 0.86 + r * 0.145;
+        const lR = 1.27 - Math.abs(r - 3.5) * 0.008;
+        for (let i = 0; i < 48; i++) {
+          const th = ((i + (r % 2) * 0.5) / 48) * TAU;
+          addRadial(6, lx, lR, th, null, 0.135, 0.032, 0.155, r % 2 === 0 ? MAT.CERAMIC_TBC : MAT.INCONEL, S, 1, EX + 0.05, 0.34, 0, `Термобарьерная плитка жаровой трубы (наруж.)`);
+        }
+      }
+
+      // 4. Inner Combustor Flame Liner (8 rows x 40 tiles = 320)
+      for (let r = 0; r < 8; r++) {
+        const lx = 0.86 + r * 0.145;
+        const lR = 0.84 + Math.abs(r - 3.5) * 0.006;
+        for (let i = 0; i < 40; i++) {
+          const th = ((i + (r % 2) * 0.5) / 40) * TAU;
+          addRadial(6, lx, lR, th, null, 0.135, 0.030, 0.125, r % 2 === 0 ? MAT.CERAMIC_TBC : MAT.INCONEL, S, 0, EX + 0.05, 0.08, 0, `Термобарьерная плитка жаровой трубы (внутр.)`);
+        }
+      }
+
+      // 5. Dilution air jet ferrules (4x48 outer + 4x40 inner = 352)
+      for (let r = 0; r < 4; r++) {
+        const fx = 0.96 + r * 0.28;
+        for (let i = 0; i < 48; i++) {
+          const th = (i / 48) * TAU;
+          addRadial(3, fx, 1.29, th, qAxisAngle(0, 0, 1, PI*0.5), 0.025, 0.055, 0.055, MAT.NICKEL_GOLD, S, 1, EX+0.05, 0.38, 0, 'Втулка подачи вторичного воздуха (наруж.)');
+        }
+        for (let i = 0; i < 40; i++) {
+          const th = (i / 40) * TAU;
+          addRadial(3, fx, 0.82, th, qAxisAngle(0, 0, 1, PI*0.5), 0.025, 0.048, 0.048, MAT.NICKEL_GOLD, S, 0, EX+0.05, 0.06, 0, 'Втулка подачи вторичного воздуха (внутр.)');
+        }
+      }
+
+      // 6. Glowing Annular Plasma Flame Core (24 cores + 48 swirl ribbons + 24 arcs = 96)
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        addRadial(7, 1.24, 1.06, th, qAxisAngle(0, 1, 0, PI), 0.56, 0.21, 0.21, MAT.PLASMA_FIRE, S, 0, EX+0.08, 0.12, 0, 'Первичная зона горения факела');
+        addRadial(8, 1.04, 1.06, th, null, 0.17, 0.16, 0.16, MAT.PLASMA_CORE, S, 0, EX+0.08, 0.12, 0, 'Ядро плазменного фронта');
+      }
+      for (let i = 0; i < 48; i++) {
+        const th = (i / 48) * TAU;
+        addRadial(0, 1.50, 0.96, th, qAxisAngle(0, 1, 0, 0.28), 0.48, 0.20, 0.06, MAT.PLASMA_FIRE, S, 0, EX+0.12, 0.12, 0, 'Вихревой газовый поток (1650 °C)');
+      }
+
+      // 7. Dual External Fuel Manifold Rings (2 x 48 = 96)
+      for (let m = 0; m < 2; m++) {
+        const mx = m === 0 ? 0.58 : 0.72;
+        const mR = m === 0 ? 1.56 : 1.60;
+        for (let i = 0; i < 48; i++) {
+          const th = (i / 48) * TAU;
+          addRadial(4, mx, mR, th, qAxisAngle(0, 1, 0, PI*0.5), 0.21, 0.042, 0.042, m === 0 ? MAT.COPPER : MAT.CHROME, S, 0, EX-0.12, 0.65, 0, `Топливный коллектор контура ${m+1}`);
+        }
+      }
+
+      // 8. 24 Injector Pigtail Supply Pipes x 4 = 96
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU;
+        addRadial(4, 0.65, 1.58, th + 0.03, qAxisAngle(0, 1, 0, 0.2), 0.16, 0.026, 0.026, MAT.COPPER, S, 0, EX-0.1, 0.62, 0, 'Топливная трубка подвода к форсунке');
+        addRadial(5, 0.59, 1.58, th + 0.02, null, 0.06, 0.06, 0.06, MAT.CHROME, S, 0, EX-0.1, 0.62, 0, 'Угловой фитинг коллектора');
+        addRadial(5, 0.71, 1.56, th + 0.02, qAxisAngle(0, 0, 1, PI), 0.06, 0.06, 0.06, MAT.CHROME, S, 0, EX-0.1, 0.62, 0, 'Угловой фитинг форсунки');
+        addRadial(2, 0.72, 1.56, th, null, 0.032, 0.045, 0.032, MAT.ANO_BLUE, S, 0, EX-0.1, 0.62, 0, 'Накидная гайка топливопровода AN-6');
+      }
+
+      // 9. Clamps (48) + clamp bolts (96) + 2 igniter plugs x 12 (24) + 24 check valves = 192
+      for (let i = 0; i < 48; i++) {
+        const th = (i / 48) * TAU + 0.06;
+        addRadial(3, 0.65, 1.57, th, null, 0.04, 0.075, 0.075, MAT.ANO_BLUE, S, 0, EX-0.1, 0.64, 0, 'Хомут фиксации топливного коллектора');
+        addRadial(2, 0.62, 1.54, th, null, 0.018, 0.032, 0.018, MAT.CHROME, S, 0, EX-0.1, 0.64, 0, 'Болт хомута коллектора');
+        addRadial(2, 0.68, 1.54, th, null, 0.018, 0.032, 0.018, MAT.CHROME, S, 0, EX-0.1, 0.64, 0, 'Гайка хомута коллектора');
+      }
+      for (let ig = 0; ig < 2; ig++) {
+        const th = ig === 0 ? -0.65 : -PI + 0.65;
+        for (let k = 0; k < 12; k++) {
+          addRadial(k % 2 === 0 ? 4 : 3, 1.05, 1.24 + k * 0.036, th, qAxisAngle(0, 0, 1, PI*0.5), 0.04, 0.068 - k*0.002, 0.068 - k*0.002, k > 8 ? MAT.ANO_RED : MAT.CHROME, S, 0, EX, 0.55, 0, `Высоковольтная свеча зажигания #${ig+1}`);
+        }
+      }
+      for (let i = 0; i < 24; i++) {
+        const th = (i / 24) * TAU + PI / 24;
+        addRadial(8, 0.65, 1.59, th, null, 0.046, 0.046, 0.046, MAT.ANO_RED, S, 0, EX-0.1, 0.66, 0, 'Обратный клапан дозатора топлива');
+      }
+
+      // 10. Outer Combustor Pressure Vessel Casing (24x4=96) + 158 bolts = 254
+      for (let b = 0; b < 4; b++) {
+        const bx = 0.80 + b * 0.37;
+        const bR = 1.48 - Math.abs(b - 1.5) * 0.03;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.355, bR, bR, MAT.INCONEL, S, 1, EX, 0.58, 0, 'Силовой корпус камеры сгорания');
+        }
+      }
+      for (let i = 0; i < 158; i++) {
+        const ring = i < 79 ? 0 : 1;
+        const idxR = i % 79;
+        const th = (idxR / 79) * TAU;
+        const bx = ring === 0 ? 0.62 : 2.08;
+        addRadial(2, bx, 1.50, th, null, 0.025, 0.045, 0.025, MAT.CHROME, S, 1, EX, 0.65, 0, 'Силовой болт фланца камеры сгорания');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 4: 2-STAGE HP + 5-STAGE LP TURBINES (EXACTLY 3,300 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 4, EX = +2.8;
+      // 1. 2-Stage HP Turbine Rotors (N2 spool, animCh = 2): 74 + 78 = 152 x 3 = 456
+      const hptR = [74, 78];
+      for (let st = 0; st < 2; st++) {
+        const tx = 2.38 + st * 0.38;
+        const rHub = 0.87 - st * 0.02;
+        const hBlade = 0.37 + st * 0.05;
+        const cnt = hptR[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, tx, rHub, th, qAxisAngle(0, 1, 0, 0.42), 0.14, hBlade, 0.14, st === 0 ? MAT.TURBINE_HOT : MAT.NICKEL_GOLD, S, 0, EX - 0.5 + st*0.18, 0.04, 2, `Охлаждаемая лопатка ТВД (ст. ${st+1})`);
+          addRadial(6, tx, rHub - 0.02, th, null, 0.15, 0.04, 0.055, MAT.INCONEL, S, 0, EX - 0.5 + st*0.18, 0.02, 2, `Ёлочный замок лопатки ТВД`);
+          addRadial(6, tx, rHub + hBlade, th, null, 0.14, 0.024, 0.088, MAT.NICKEL_GOLD, S, 0, EX - 0.5 + st*0.18, 0.06, 2, `Бандажная полка лопатки ТВД`);
+        }
+      }
+
+      // 2. 2-Stage HPT Nozzle Guide Vanes (NGVs): 44 + 48 = 92 x 3 = 276
+      const hptS = [44, 48];
+      for (let st = 0; st < 2; st++) {
+        const tx = 2.20 + st * 0.38;
+        const rHub = 0.87 - st * 0.02;
+        const hVane = 0.37 + st * 0.04;
+        const cnt = hptS[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, tx, rHub, th, qAxisAngle(0, 1, 0, -0.45), 0.16, hVane, 0.16, st === 0 ? MAT.TURBINE_HOT : MAT.INCONEL, S, 1, EX - 0.6 + st*0.18, 0.32, 0, `Сопловая лопатка СА ТВД (ст. ${st+1})`);
+          addRadial(6, tx, rHub - 0.015, th, null, 0.17, 0.032, 0.11, MAT.INCONEL, S, 1, EX - 0.6 + st*0.18, 0.22, 0, `Внутренняя полка СА ТВД`);
+          addRadial(6, tx, rHub + hVane + 0.015, th, null, 0.17, 0.035, 0.14, MAT.INCONEL, S, 1, EX - 0.6 + st*0.18, 0.38, 0, `Наружная полка СА ТВД`);
+        }
+      }
+
+      // 3. 2 HPT discs + cooling plate + 48 cover bolts + 6 seals = 57
+      addPart(3, 2.38, 0, 0, qIdentity(), 0.18, 1.72, 1.72, MAT.INCONEL, S, 0, EX-0.5, 0, 0, 2, 'Диск ротора 1-й ступени ТВД');
+      addPart(3, 2.76, 0, 0, qIdentity(), 0.18, 1.68, 1.68, MAT.INCONEL, S, 0, EX-0.32, 0, 0, 2, 'Диск ротора 2-й ступени ТВД');
+      addPart(3, 2.57, 0, 0, qIdentity(), 0.16, 1.60, 1.60, MAT.NICKEL_GOLD, S, 0, EX-0.41, 0, 0, 2, 'Охлаждающая дефлекторная пластина ТВД');
+      for (let i = 0; i < 48; i++) {
+        const th = (i / 48) * TAU;
+        addRadial(2, 2.28, 0.72, th, qAxisAngle(0, 0, 1, PI*0.5), 0.026, 0.048, 0.026, MAT.CHROME, S, 0, EX-0.5, 0.03, 2, 'Болт покрывного диска ТВД');
+      }
+      for (let i = 0; i < 6; i++) {
+        addPart(10, 2.22 + i * 0.12, 0, 0, qIdentity(), 1.0, 1.66 - i*0.02, 1.66 - i*0.02, MAT.NICKEL_GOLD, S, 0, EX-0.45, 0, 0, 2, 'Уплотнительное кольцо охлаждения ТВД');
+      }
+
+      // 4. 5-Stage LP Turbine Rotors (N1 spool, animCh = 1): 82,86,90,94,98 = 450 x 2 = 900
+      const lptR = [82, 86, 90, 94, 98];
+      for (let st = 0; st < 5; st++) {
+        const tx = 3.24 + st * 0.36;
+        const t = st / 4;
+        const rHub = 0.84 - t * 0.12;
+        const rTip = 1.40 + t * 0.34;
+        const hBlade = rTip - rHub;
+        const cnt = lptR[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, tx, rHub, th, qAxisAngle(0, 1, 0, -0.36), 0.135, hBlade, 0.11, st < 2 ? MAT.NICKEL_GOLD : MAT.INCONEL_BLUE, S, 0, EX + 0.15 + st*0.16, 0.04, 1, `Рабочая лопатка ТНД (ст. ${st+1})`);
+          addRadial(6, tx, rTip, th, null, 0.13, 0.022, 0.095, MAT.INCONEL, S, 0, EX + 0.15 + st*0.16, 0.07, 1, `Межлопаточный бандаж ТНД (ст. ${st+1})`);
+        }
+      }
+
+      // 5. 5-Stage LPT Stator NGVs: 78,82,86,90,94 = 430 x 2 = 860
+      const lptS = [78, 82, 86, 90, 94];
+      for (let st = 0; st < 5; st++) {
+        const tx = 3.06 + st * 0.36;
+        const t = st / 4;
+        const rHub = 0.85 - t * 0.12;
+        const rTip = 1.38 + t * 0.34;
+        const hVane = rTip - rHub;
+        const cnt = lptS[st];
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          addRadial(0, tx, rHub, th, qAxisAngle(0, 1, 0, 0.38), 0.13, hVane, 0.10, MAT.INCONEL, S, 1, EX + 0.08 + st*0.16, 0.35, 0, `Сопловая лопатка СА ТНД (ст. ${st+1})`);
+          addRadial(6, tx, rTip + 0.02, th, null, 0.14, 0.032, 0.085, MAT.TI_DARK, S, 1, EX + 0.08 + st*0.16, 0.44, 0, `Крючок подвески СА ТНД`);
+        }
+      }
+
+      // 6. 5 LPT discs + drive cone + 4 spacers + 60 coupling bolts = 70
+      for (let st = 0; st < 5; st++) {
+        const tx = 3.24 + st * 0.36;
+        const rHub = 0.84 - (st / 4) * 0.12;
+        addPart(3, tx, 0, 0, qIdentity(), 0.14, rHub*2, rHub*2, MAT.INCONEL, S, 0, EX + 0.15 + st*0.16, 0, 0, 1, `Диск ротора ТНД (ст. ${st+1})`);
+        if (st < 4) {
+          addPart(3, tx + 0.18, 0, 0, qIdentity(), 0.20, (rHub-0.06)*2, (rHub-0.06)*2, MAT.TI_DARK, S, 0, EX + 0.22 + st*0.16, 0, 0, 1, `Коническая проставка ТНД ${st+1}`);
+        }
+      }
+      addPart(7, 4.55, 0, 0, qIdentity(), 0.72, 1.32, 1.32, MAT.STEEL_MACH, S, 0, EX + 0.72, 0, 0, 1, 'Приводной конус крутящего момента ТНД');
+      for (let i = 0; i < 60; i++) {
+        const th = (i / 60) * TAU;
+        addRadial(2, 4.78, 0.56, th, qAxisAngle(0, 0, 1, -PI*0.5), 0.024, 0.048, 0.024, MAT.CHROME, S, 0, EX + 0.75, 0.03, 1, 'Силовой болт приводного конуса ТНД');
+      }
+
+      // 7. Active Clearance Control (ACC) Cooling Manifolds: 7 rings x 24 tubes = 168 + 7x12 brackets + 84 bolts = 168
+      for (let r = 0; r < 7; r++) {
+        const mx = 2.35 + r * 0.40;
+        const mR = 1.46 + r * 0.072;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(4, mx, mR, th, qAxisAngle(0, 1, 0, PI*0.5), 0.39, 0.044, 0.044, MAT.ALU_SATIN, S, 1, EX + r*0.08, 0.72, 0, `Коллектор обдува корпуса турбины (ACC ${r+1})`);
+        }
+        for (let i = 0; i < 12; i++) {
+          const th = (i / 12) * TAU;
+          addRadial(6, mx, mR - 0.045, th, null, 0.055, 0.075, 0.045, MAT.TI_BRUSHED, S, 1, EX + r*0.08, 0.68, 0, 'Стойка крепления коллектора ACC');
+          addRadial(2, mx, mR + 0.03, th, null, 0.020, 0.036, 0.020, MAT.CHROME, S, 1, EX + r*0.08, 0.75, 0, 'Болт хомута ACC');
+        }
+      }
+
+      // 8. Turbine Outer Casing (24x6=144) + 201 heavy Inconel flange bolts = 345
+      for (let b = 0; b < 6; b++) {
+        const bx = 2.38 + b * 0.48;
+        const bR = 1.40 + b * 0.076;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, bx, 0, th, null, 0.46, bR, bR, b < 2 ? MAT.INCONEL : MAT.INCONEL_BLUE, S, 1, EX + b*0.08, 0.55, 0, `Конический корпус турбины (пояс ${b+1})`);
+        }
+      }
+      for (let i = 0; i < 201; i++) {
+        const ring = i % 3;
+        const idxR = Math.floor(i / 3);
+        const th = (idxR / 67) * TAU;
+        const bx = [2.16, 3.00, 4.92][ring];
+        const bR = [1.44, 1.52, 1.84][ring];
+        addRadial(2, bx, bR, th, null, 0.028, 0.050, 0.028, MAT.CHROME, S, 1, EX + ring*0.2, 0.62, 0, 'Жаропрочный болт фланца турбины');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 5: COAXIAL SHAFTS & PRECISION BEARINGS (EXACTLY 1,050 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 5;
+      // 1. N1 Low-Pressure Main Shaft (36 parts, animCh = 1)
+      for (let i = 0; i < 16; i++) {
+        const sx = -4.60 + i * 0.61;
+        addPart(4, sx, 0, 0, qIdentity(), 0.62, 0.30, 0.30, MAT.CHROME, S, 0, 0, 0, 0, 1, `Секция центрального вала НД (N1) #${i+1}`);
+      }
+      for (let i = 0; i < 12; i++) {
+        const sx = -4.30 + i * 0.78;
+        addPart(3, sx, 0, 0, qIdentity(), 0.08, 0.36, 0.36, MAT.NICKEL_GOLD, S, 0, 0, 0, 0, 1, 'Шлицевое балансировочное кольцо вала N1');
+      }
+      for (let i = 0; i < 8; i++) {
+        const th = (i / 8) * TAU;
+        addRadial(4, 0.0, 0.11, th, null, 8.8, 0.022, 0.022, MAT.COPPER, S, 0, 0, 0, 1, 'Маслопровод смазки внутри вала N1');
+      }
+
+      // 2. N2 High-Pressure Hollow Concentric Shaft (28 parts, animCh = 2)
+      for (let i = 0; i < 12; i++) {
+        const sx = -2.15 + i * 0.44;
+        addPart(3, sx, 0, 0, qIdentity(), 0.45, 0.68, 0.68, MAT.TI_BRUSHED, S, 0, 0, 0, 0, 2, `Полый вал высокого давления (N2) #${i+1}`);
+      }
+      for (let i = 0; i < 15; i++) {
+        const sx = -2.10 + i * 0.34;
+        addPart(10, sx, 0, 0, qIdentity(), 1.0, 0.72, 0.72, MAT.STEEL_MACH, S, 0, 0, 0, 0, 2, 'Уплотнительный поясок вала N2');
+      }
+      addPart(1, -2.28, 0, 0, qIdentity(), 0.24, 0.88, 0.88, MAT.BRASS_GEAR, S, 0, 0, 0, 0, 2, 'Ведущая коническая шестерня отбора мощности N2');
+
+      // 3. 5 Precision Main Bearing Assemblies x 57 parts = 285
+      const bearXs = [-4.02, -2.38, 0.34, 2.94, 4.94];
+      const bearRs = [0.40, 0.50, 0.50, 0.50, 0.38];
+      for (let b = 0; b < 5; b++) {
+        const bx = bearXs[b], bR = bearRs[b];
+        const ch = (b === 1 || b === 2 || b === 3) ? 2 : 1;
+        addPart(3, bx, 0, 0, qIdentity(), 0.16, (bR-0.06)*2, (bR-0.06)*2, MAT.CHROME, S, 0, 0, 0, 0, ch, `Внутреннее кольцо главного подшипника #${b+1}`);
+        addPart(3, bx, 0, 0, qIdentity(), 0.16, (bR+0.12)*2, (bR+0.12)*2, MAT.STEEL_MACH, S, 0, 0, 0, 0, 0, `Наружное кольцо главного подшипника #${b+1}`);
+        addPart(3, bx, 0, 0, qIdentity(), 0.12, (bR+0.03)*2, (bR+0.03)*2, MAT.BRASS_GEAR, S, 0, 0, 0, 0, ch, `Латунный сепаратор подшипника #${b+1}`);
+        addPart(10, bx - 0.08, 0, 0, qIdentity(), 1.0, (bR+0.05)*2, (bR+0.05)*2, MAT.ANO_RED, S, 0, 0, 0, 0, 0, `Стопорное кольцо подшипника #${b+1} (перед.)`);
+        addPart(10, bx + 0.08, 0, 0, qIdentity(), 1.0, (bR+0.05)*2, (bR+0.05)*2, MAT.ANO_RED, S, 0, 0, 0, 0, 0, `Стопорное кольцо подшипника #${b+1} (зад.)`);
+        for (let i = 0; i < 36; i++) {
+          const th = (i / 36) * TAU;
+          const isRoller = (b === 1 || b === 4);
+          addRadial(isRoller ? 4 : 8, bx, bR + 0.03, th, null, isRoller ? 0.11 : 0.082, isRoller ? 0.052 : 0.082, isRoller ? 0.052 : 0.082, MAT.CHROME, S, 0, 0, 0, ch, isRoller ? `Ролик подшипника #${b+1}` : `Шарик подшипника #${b+1}`);
+        }
+        for (let i = 0; i < 12; i++) {
+          const th = (i / 12) * TAU;
+          addRadial(2, bx, bR + 0.15, th, null, 0.024, 0.042, 0.024, MAT.CHROME, S, 0, 0, 0.08, 0, `Болт опоры подшипника #${b+1}`);
+        }
+        for (let i = 0; i < 4; i++) {
+          const th = (i / 4) * TAU + PI/4;
+          addRadial(4, bx - 0.11, bR + 0.06, th, qAxisAngle(0, 0, 1, 0.5), 0.09, 0.022, 0.022, MAT.COPPER, S, 0, 0, 0.05, 0, `Масляная форсунка смазки подшипника #${b+1}`);
+        }
+      }
+
+      // 4. Bearing Sump Housings & Oil Scavenge Chambers (225 parts)
+      for (let sIdx = 0; sIdx < 3; sIdx++) {
+        const sx = [-3.95, 0.34, 4.92][sIdx];
+        addPart(7, sx - 0.18, 0, 0, qAxisAngle(0, 1, 0, PI), 0.36, 1.32, 1.32, MAT.TI_DARK, S, 1, 0, 0, 0, 0, `Конус масляной полости опоры #${sIdx+1}`);
+        addPart(7, sx + 0.18, 0, 0, qIdentity(), 0.36, 1.32, 1.32, MAT.TI_DARK, S, 1, 0, 0, 0, 0, `Задний конус масляной полости #${sIdx+1}`);
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, sx, 0, th, null, 0.36, 0.68, 0.68, MAT.ALU_SATIN, S, 1, 0, 0.12, 0, `Кожух масляного картера опоры #${sIdx+1}`);
+          addRadial(2, sx, 0.70, th, null, 0.020, 0.036, 0.020, MAT.CHROME, S, 1, 0, 0.15, 0, `Болт картера опоры #${sIdx+1}`);
+        }
+        for (let i = 0; i < 25; i++) {
+          const th = (i / 25) * TAU;
+          addRadial(4, sx, 0.58, th, qAxisAngle(0, 0, 1, PI*0.5), 0.24, 0.022, 0.022, i % 3 === 0 ? MAT.COPPER : MAT.STEEL_MACH, S, 0, 0, 0.08, 0, `Откачивающий маслоканал опоры #${sIdx+1}`);
+        }
+      }
+
+      // 5. Radial Bevel Tower Drive Shaft (descending at x=-2.28, -Y axis) = 80 parts
+      addPart(1, -2.28, -0.52, 0, qAxisAngle(0, 0, 1, PI*0.5), 0.16, 0.34, 0.34, MAT.BRASS_GEAR, S, 0, 0, -0.4, 0, 21, 'Верхняя коническая шестерня рессоры');
+      addPart(1, -2.28, -1.86, 0, qAxisAngle(0, 0, 1, PI*0.5), 0.16, 0.34, 0.34, MAT.BRASS_GEAR, S, 0, 0, -1.2, 0, 21, 'Нижняя коническая шестерня привода КДА');
+      addPart(4, -2.28, -1.19, 0, qAxisAngle(0, 0, 1, PI*0.5), 1.38, 0.11, 0.11, MAT.CHROME, S, 0, 0, -0.8, 0, 21, 'Радиальный приводной вал (рессора)');
+      addPart(3, -2.28, -1.19, 0, qAxisAngle(0, 0, 1, PI*0.5), 1.18, 0.20, 0.20, MAT.TI_DARK, S, 1, 0, -0.8, 0, 0, 'Защитный кожух радиального вала');
+      // 2 tower shaft bearings x 28 = 56
+      for (let tb = 0; tb < 2; tb++) {
+        const ty = tb === 0 ? -0.72 : -1.66;
+        addPart(3, -2.28, ty, 0, qAxisAngle(0, 0, 1, PI*0.5), 0.09, 0.24, 0.24, MAT.STEEL_MACH, S, 0, 0, -0.8, 0, 0, 'Обойма подшипника рессоры');
+        addPart(3, -2.28, ty, 0, qAxisAngle(0, 0, 1, PI*0.5), 0.09, 0.16, 0.16, MAT.BRASS_GEAR, S, 0, 0, -0.8, 0, 21, 'Сепаратор подшипника рессоры');
+        for (let i = 0; i < 26; i++) {
+          const a = (i / 26) * TAU;
+          addPart(8, -2.28 + Math.cos(a)*0.095, ty, Math.sin(a)*0.095, qIdentity(), 0.032, 0.032, 0.032, MAT.CHROME, S, 0, 0, -0.8, 0, 21, 'Шарик подшипника рессоры');
+        }
+      }
+      // 20 tower flange bolts & seal rings (note: 4 + 56 + 20 = 80!)
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * TAU;
+        const ty = i < 10 ? -0.60 : -1.78;
+        addPart(2, -2.28 + Math.cos(a)*0.13, ty, Math.sin(a)*0.13, qIdentity(), 0.022, 0.038, 0.022, MAT.CHROME, S, 0, 0, -0.8, 0, 0, 'Болт крепления кожуха рессоры');
+      }
+
+      // 6. Internal oil tubing + 120 micro-fittings + 276 support web struts & fasteners = 396
+      for (let i = 0; i < 120; i++) {
+        const th = (i / 24) * TAU;
+        const ox = -3.6 + (i % 5) * 2.05;
+        addRadial(5, ox, 0.54, th, null, 0.055, 0.055, 0.055, i % 2 === 0 ? MAT.ANO_BLUE : MAT.COPPER, S, 0, 0, 0.06, 0, 'Микрофитинг масляной системы опор');
+      }
+      for (let i = 0; i < 276; i++) {
+        const station = i % 6;
+        const idxS = Math.floor(i / 6);
+        const th = (idxS / 46) * TAU;
+        const sx = [-4.02, -2.38, -0.85, 0.34, 2.94, 4.94][station];
+        const isBolt = idxS % 2 === 1;
+        addRadial(isBolt ? 2 : 12, sx, isBolt ? 0.72 : 0.76, th, qAxisAngle(0, 0, 1, PI*0.5), isBolt ? 0.020 : 0.24, isBolt ? 0.035 : 0.036, isBolt ? 0.020 : 0.024, isBolt ? MAT.CHROME : MAT.TI_DARK, S, 0, 0, 0.05, 0, isBolt ? 'Крепёж силового паука опоры' : 'Силовое ребро опоры подшипника');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 6: EXTERNAL ACCESSORY GEARBOX & RADIATORS (EXACTLY 1,450 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 6, EX = -1.0, EY = -2.45;
+      // 1. Curved Banana Gearbox Split Housing + 96 bolts + 96 washers = 232
+      // 20 front bulkhead curved segments + 20 perimeter frame ribs = 40
+      for (let i = 0; i < 20; i++) {
+        const u = i / 19;
+        const a = PI * 0.62 + u * (PI * 0.76); // bottom arc centered at -Y (angle PI)
+        const gR = 2.02;
+        const gy = gR * Math.cos(a), gz = gR * Math.sin(a);
+        const q = qAxisAngle(1, 0, 0, a);
+        addPart(6, -2.30, gy, gz, q, 0.14, 0.42, 0.28, MAT.TI_DARK, S, 0, EX, EY, 0, 0, 'Силовая стенка картера коробки приводов (КДА)');
+        addPart(6, -2.08, gy * 1.12, gz * 1.12, q, 0.36, 0.055, 0.24, MAT.ALU_SATIN, S, 0, EX, EY, 0, 0, 'Периферийная рама корпуса КДА');
+      }
+      // 96 perimeter flange bolts + 96 washers = 192
+      for (let i = 0; i < 96; i++) {
+        const u = (i % 48) / 47;
+        const a = PI * 0.61 + u * (PI * 0.78);
+        const rRad = i < 48 ? 2.26 : 1.76;
+        const gy = rRad * Math.cos(a), gz = rRad * Math.sin(a);
+        addPart(2, -1.89, gy, gz, qAxisAngle(0, 0, 1, -PI*0.5), 0.022, 0.040, 0.022, MAT.CHROME, S, 0, EX, EY - 0.1, 0, 'Болт крышки коробки приводов');
+        addPart(3, -1.91, gy, gz, qIdentity(), 0.014, 0.034, 0.034, MAT.ANO_BLUE, S, 0, EX, EY - 0.1, 0, 'Шайба крышки коробки приводов');
+      }
+
+      // 2. 18 Meshing Precision Spur Gears (live mathematically matched rotation!) = 414 parts
+      // Each gear: 1 spur gear + 1 shaft + 1 brass hub collar + 2 snap rings + 18 bearing elements (2x9) = 23 parts x 18 = 414!
+      const gearRadii = [
+        0.15, 0.13, 0.16, 0.14, 0.15, 0.12, 0.16, 0.13, 0.18,
+        0.16, 0.13, 0.15, 0.14, 0.16, 0.12, 0.15, 0.13, 0.14
+      ];
+      // Place 18 gears along an exact tangent meshing chain hugging the lower banana curve!
+      const gearPos = [];
+      let curAng = PI * 0.64;
+      const chainR = 2.02;
+      for (let g = 0; g < 18; g++) {
+        const rG = gearRadii[g];
+        if (g > 0) {
+          const dist = (gearRadii[g - 1] + rG) * 0.94; // tooth pitch-circle mesh!
+          curAng += dist / chainR;
+        }
+        const gx = -2.02;
+        const gy = chainR * Math.cos(curAng);
+        const gz = chainR * Math.sin(curAng);
+        gearPos.push([gx, gy, gz, rG]);
+
+        const dir = (g % 2 === 0) ? 1 : -1;
+        const ratio = dir * (0.15 / rG) * 1.8;
+        gearData[g * 4 + 0] = gx;
+        gearData[g * 4 + 1] = gy;
+        gearData[g * 4 + 2] = gz;
+        gearData[g * 4 + 3] = ratio;
+
+        const ch = 3 + g; // unique animation channel 3..20!
+        const gearMat = g % 3 === 0 ? MAT.BRASS_GEAR : (g % 3 === 1 ? MAT.CHROME : MAT.NICKEL_GOLD);
+        addPart(1, gx, gy, gz, qAxisAngle(1, 0, 0, g * 0.19), 0.16, rG * 2.0, rG * 2.0, gearMat, S, 0, EX, EY, 0, ch, `Цилиндрическая шестерня КДА #${g+1}`);
+        addPart(4, gx - 0.04, gy, gz, qIdentity(), 0.36, 0.055, 0.055, MAT.CHROME, S, 0, EX, EY, 0, ch, `Вал шестерни КДА #${g+1}`);
+        addPart(3, gx + 0.085, gy, gz, qIdentity(), 0.036, rG * 0.62, rG * 0.62, MAT.COPPER, S, 0, EX, EY, 0, ch, `Дистанционная ступичная втулка шестерни #${g+1}`);
+        addPart(10, gx + 0.11, gy, gz, qIdentity(), 1.0, 0.08, 0.08, MAT.ANO_RED, S, 0, EX, EY, 0, ch, `Стопорное кольцо вала КДА #${g+1}`);
+        addPart(10, gx - 0.16, gy, gz, qIdentity(), 1.0, 0.08, 0.08, MAT.ANO_RED, S, 0, EX, EY, 0, ch, `Заднее стопорное кольцо КДА #${g+1}`);
+        // 2 bearings x 9 parts (1 race + 8 balls) = 18 parts
+        for (let side = 0; side < 2; side++) {
+          const bx = side === 0 ? gx + 0.13 : gx - 0.19;
+          addPart(3, bx, gy, gz, qIdentity(), 0.045, 0.11, 0.11, MAT.STEEL_MACH, S, 0, EX, EY, 0, 0, `Обойма подшипника шестерни #${g+1}`);
+          for (let k = 0; k < 8; k++) {
+            const ka = (k / 8) * TAU;
+            addPart(8, bx, gy + Math.cos(ka)*0.038, gz + Math.sin(ka)*0.038, qIdentity(), 0.022, 0.022, 0.022, MAT.CHROME, S, 0, EX, EY, 0, ch, `Шарик подшипника КДА #${g+1}`);
+          }
+        }
+      }
+
+      // 3. 7 Attached Accessory Units x 32 parts = 224 (mounted cleanly outboard/aft so the 18-gear train stays framed!)
+      const accNames = [
+        'Интегрированный генератор (IDG)',
+        'Топливный насос высокого давления',
+        'Воздушный стартер турбины',
+        'Основной гидронасос (контур A)',
+        'Резервный гидронасос (контур B)',
+        'Дозатор топлива (FMU)',
+        'Блок маслонасосов откачки',
+      ];
+      const accGears = [0, 3, 6, 9, 12, 15, 17];
+      for (let a = 0; a < 7; a++) {
+        const gp = gearPos[accGears[a]];
+        const ux = -1.26 - (a % 2) * 0.10;
+        const uy = gp[1] * 1.12;
+        const uz = gp[2] * 1.12;
+        const unitMat = a === 0 ? MAT.ANO_BLUE : (a === 2 ? MAT.TI_DARK : (a === 5 ? MAT.COPPER : MAT.ALU_SATIN));
+        addPart(4, ux, uy, uz, qIdentity(), 0.56, 0.30, 0.30, unitMat, S, 0, EX+0.3, EY, 0, 0, accNames[a]);
+        addPart(7, ux + 0.33, uy, uz, qIdentity(), 0.15, 0.29, 0.29, MAT.TI_DARK, S, 0, EX+0.35, EY, 0, 0, `Торцевая крышка: ${accNames[a]}`);
+        addPart(3, ux - 0.30, uy, uz, qIdentity(), 0.07, 0.36, 0.36, MAT.STEEL_MACH, S, 0, EX+0.25, EY, 0, 0, `Присоединительный фланец: ${accNames[a]}`);
+        // 12 radial cooling ribs + 12 flange bolts + 5 fittings/connectors = 29 (+3 above = 32!)
+        for (let k = 0; k < 12; k++) {
+          const ka = (k / 12) * TAU;
+          addPart(6, ux, uy + Math.cos(ka)*0.155, uz + Math.sin(ka)*0.155, qAxisAngle(1, 0, 0, ka), 0.46, 0.028, 0.015, MAT.ALU_SATIN, S, 0, EX+0.3, EY, 0, 0, `Ребро охлаждения агрегата #${a+1}`);
+          addPart(2, ux - 0.32, uy + Math.cos(ka)*0.17, uz + Math.sin(ka)*0.17, qAxisAngle(0, 0, 1, PI*0.5), 0.020, 0.036, 0.020, MAT.CHROME, S, 0, EX+0.25, EY, 0, 0, `Шпилька крепления агрегата #${a+1}`);
+        }
+        for (let f = 0; f < 5; f++) {
+          const fa = (f / 5) * PI - PI*0.5;
+          addPart(f < 3 ? 5 : 4, ux + 0.05*(f-2), uy + Math.cos(fa)*0.18, uz + Math.sin(fa)*0.18, qIdentity(), 0.065, 0.050, 0.050, f % 2 === 0 ? MAT.ANO_BLUE : MAT.COPPER, S, 0, EX+0.3, EY, 0, 0, `Гидравлический штуцер агрегата #${a+1}`);
+        }
+      }
+
+      // 4. Dual Fuel-Cooled Oil Cooler Radiators: 2 stacks x 140 fins + 20 headers + 40 brackets = 340
+      for (let side = 0; side < 2; side++) {
+        const sgn = side === 0 ? 1 : -1;
+        const rxBase = -1.25;
+        const ry = -1.82;
+        const rz = sgn * 1.12;
+        const qTilt = qAxisAngle(1, 0, 0, sgn * 0.56);
+        for (let f = 0; f < 140; f++) {
+          const fx = rxBase + (f - 70) * 0.0085;
+          addPart(6, fx, ry, rz, qTilt, 0.004, 0.24, 0.42, f % 7 === 0 ? MAT.COPPER : MAT.ALU_SATIN, S, 0, EX+0.4, EY-0.2, sgn*0.3, 0, `Пластина теплообменника маслорадиатора #${side+1}`);
+        }
+        for (let h = 0; h < 10; h++) {
+          const hz = rz + ((h - 4.5) * 0.038);
+          addPart(4, rxBase, ry, hz, qIdentity(), 1.24, 0.024, 0.024, MAT.COPPER, S, 0, EX+0.4, EY-0.2, sgn*0.3, 0, `Трубка теплообменника #${side+1}`);
+        }
+        for (let b = 0; b < 20; b++) {
+          const bx = rxBase + (b < 10 ? -0.62 : 0.62);
+          const bz = rz + ((b % 10) - 4.5) * 0.04;
+          addPart(b % 2 === 0 ? 6 : 2, bx, ry, bz, qTilt, 0.035, 0.055, 0.035, MAT.CHROME, S, 0, EX+0.4, EY-0.2, sgn*0.3, 0, `Коллекторный крепёж радиатора #${side+1}`);
+        }
+      }
+
+      // 5. Gearbox Mounting Links, Vibration Isolators & Hardware = 240
+      for (let i = 0; i < 240; i++) {
+        const idx = i % 16;
+        const layer = Math.floor(i / 16);
+        const a = PI * 0.66 + (idx / 15) * (PI * 0.68);
+        const rM = 1.66 + (layer % 5) * 0.07;
+        const mx = -2.35 + Math.floor(layer / 5) * 0.42;
+        const mesh = layer % 3 === 0 ? 4 : (layer % 3 === 1 ? 8 : 2);
+        addRadial(mesh, mx, rM, a, qAxisAngle(0, 0, 1, 0.35), 0.055, 0.032, 0.032, layer % 4 === 0 ? MAT.ANO_RED : MAT.TI_BRUSHED, S, 0, EX, EY*0.7, 0, 'Антивибрационная подвеска коробки приводов');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 7: EXHAUST MIXER, CHEVRON NOZZLE & TAILCONE (EXACTLY 1,200 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 7, EX = +5.1;
+      // 1. Turbine Rear Frame (16 aerodynamic deswirl struts x 4 = 64)
+      for (let i = 0; i < 16; i++) {
+        const th = (i / 16) * TAU;
+        addRadial(0, 5.08, 0.72, th, qAxisAngle(0, 1, 0, -0.15), 0.38, 1.08, 0.22, MAT.INCONEL, S, 1, EX-0.4, 0.15, 0, 'Силовая стойка задней опоры турбины (TRF)');
+        addRadial(6, 5.08, 0.72, th, null, 0.40, 0.06, 0.14, MAT.TI_DARK, S, 1, EX-0.4, 0.08, 0, 'Внутренняя пята стойки TRF');
+        addRadial(6, 5.08, 1.78, th, null, 0.40, 0.06, 0.14, MAT.INCONEL_BLUE, S, 1, EX-0.4, 0.30, 0, 'Внешний узел стойки TRF');
+        addRadial(2, 5.08, 1.83, th, null, 0.032, 0.055, 0.032, MAT.CHROME, S, 1, EX-0.4, 0.34, 0, 'Болт задней опоры TRF');
+      }
+
+      // 2. Core Lobed Mixer (18 sculpted mixer lobes x 5 = 90)
+      for (let i = 0; i < 18; i++) {
+        const th = (i / 18) * TAU;
+        const lobeR = 1.48 + (i % 2 === 0 ? 0.18 : -0.14);
+        addRadial(7, 5.42, lobeR, th, qAxisAngle(0, 1, 0, 0.08), 0.72, 0.34, 0.24, MAT.INCONEL_BLUE, S, 1, EX, 0.38, 0, 'Лепесток газодинамического смесителя');
+        addRadial(6, 5.26, lobeR, th, null, 0.32, 0.04, 0.18, MAT.INCONEL, S, 1, EX, 0.35, 0, 'Усилитель корневой части лепестка');
+        addRadial(6, 5.58, lobeR, th, null, 0.28, 0.03, 0.12, MAT.TI_BRUSHED, S, 1, EX, 0.40, 0, 'Выходная кромка лепестка смесителя');
+        addRadial(2, 5.14, lobeR + 0.06, th, null, 0.024, 0.04, 0.024, MAT.CHROME, S, 1, EX, 0.42, 0, 'Болт крепления смесителя');
+        addRadial(2, 5.14, lobeR - 0.06, th, null, 0.024, 0.04, 0.024, MAT.CHROME, S, 1, EX, 0.42, 0, 'Контргайка смесителя');
+      }
+
+      // 3. Acoustic Centerbody Tailcone Plug (6 rings x 36 tiles = 216 + 1 cone + 1 tip + 46 internal ribs = 264)
+      addPart(7, 6.08, 0, 0, qIdentity(), 1.92, 1.40, 1.40, MAT.INCONEL, S, 0, EX+0.6, 0, 0, 0, 'Силовой конус центрального тела сопла');
+      addPart(8, 7.04, 0, 0, qIdentity(), 0.14, 0.14, 0.14, MAT.INCONEL_BLUE, S, 0, EX+0.8, 0, 0, 0, 'Термостойкий наконечник хвостового конуса');
+      for (let r = 0; r < 6; r++) {
+        const tx = 5.25 + r * 0.28;
+        const tR = 0.68 - r * 0.095;
+        for (let i = 0; i < 36; i++) {
+          const th = ((i + (r % 2) * 0.5) / 36) * TAU;
+          addRadial(11, tx, tR, th, null, 0.14, 0.045, 0.11, r % 2 === 0 ? MAT.INCONEL_BLUE : MAT.TI_DARK, S, 0, EX+0.5 + r*0.06, 0.12, 0, 'Акустическая перфорированная панель конуса');
+        }
+      }
+      for (let i = 0; i < 46; i++) {
+        const ring = i < 23 ? 0 : 1;
+        const th = ((i % 23) / 23) * TAU;
+        addRadial(6, 5.42 + ring * 0.52, 0.52 - ring * 0.15, th, null, 0.42, 0.05, 0.025, MAT.TI_BRUSHED, S, 0, EX+0.5, 0.05, 0, 'Внутренний стрингер хвостового конуса');
+      }
+
+      // 4. Outer Bypass Chevron Exhaust Nozzle: 18 serrated sawtooth titanium chevrons x 6 = 108
+      for (let i = 0; i < 18; i++) {
+        const th = (i / 18) * TAU;
+        const chR = 2.42;
+        const qInward = qAxisAngle(0, 0, 1, -0.14);
+        addRadial(9, 2.75, chR, th, qInward, 1.05, 0.48, 0.84, MAT.CARBON, S, 1, EX-1.6, 0.85, 0, 'Внешний шевронный лепесток шумоглушения');
+        addRadial(9, 2.78, chR - 0.04, th, qInward, 0.98, 0.40, 0.78, MAT.TI_BRUSHED, S, 1, EX-1.6, 0.82, 0, 'Титановая подложка шеврона');
+        addRadial(6, 2.95, chR - 0.03, th, qInward, 0.55, 0.03, 0.05, MAT.STEEL_MACH, S, 1, EX-1.6, 0.84, 0, 'Центральное ребро жёсткости шеврона');
+        addRadial(2, 2.80, chR + 0.02, th - 0.07, null, 0.024, 0.04, 0.024, MAT.CHROME, S, 1, EX-1.6, 0.88, 0, 'Заклёпка левого края шеврона');
+        addRadial(2, 2.80, chR + 0.02, th + 0.07, null, 0.024, 0.04, 0.024, MAT.CHROME, S, 1, EX-1.6, 0.88, 0, 'Заклёпка правого края шеврона');
+        addRadial(2, 3.05, chR - 0.01, th, null, 0.024, 0.04, 0.024, MAT.CHROME, S, 1, EX-1.6, 0.88, 0, 'Силовая заклёпка шеврона');
+      }
+
+      // 5. Inner Core Chevron Nozzle: 18 heat-blued Inconel chevrons x 5 = 90
+      for (let i = 0; i < 18; i++) {
+        const th = (i / 18) * TAU + PI / 18;
+        const chR = 1.66;
+        const qIn = qAxisAngle(0, 0, 1, -0.18);
+        addRadial(9, 5.20, chR, th, qIn, 0.92, 0.40, 0.58, MAT.INCONEL_BLUE, S, 1, EX+0.25, 0.48, 0, 'Шеврон горячего контура из Инконеля');
+        addRadial(9, 5.22, chR - 0.03, th, qIn, 0.86, 0.34, 0.52, MAT.INCONEL, S, 1, EX+0.25, 0.45, 0, 'Жаропрочный экран шеврона горячего контура');
+        addRadial(6, 5.38, chR - 0.02, th, qIn, 0.48, 0.026, 0.04, MAT.NICKEL_GOLD, S, 1, EX+0.25, 0.47, 0, 'Терморебро шеврона горячего контура');
+        addRadial(2, 5.24, chR + 0.02, th - 0.06, null, 0.022, 0.038, 0.022, MAT.CHROME, S, 1, EX+0.25, 0.50, 0, 'Болт крепления горячего шеврона (лев.)');
+        addRadial(2, 5.24, chR + 0.02, th + 0.06, null, 0.022, 0.038, 0.022, MAT.CHROME, S, 1, EX+0.25, 0.50, 0, 'Болт крепления горячего шеврона (прав.)');
+      }
+
+      // 6. Thrust Reverser Cascade Vane Grid: 12 radial bays x 28 angled cascade vanes = 336
+      for (let bay = 0; bay < 12; bay++) {
+        const baseTh = (bay / 12) * TAU + 0.04;
+        for (let v = 0; v < 28; v++) {
+          const col = v % 4;
+          const row = Math.floor(v / 4);
+          const vx = 0.65 + row * 0.21;
+          const vTh = baseTh + col * 0.095;
+          const vR = nacelleR(vx) - 0.14;
+          addRadial(6, vx, vR, vTh, qAxisAngle(0, 0, 1, 0.46), 0.14, 0.11, 0.18, row % 2 === 0 ? MAT.ALU_SATIN : MAT.TI_BRUSHED, S, 1, EX-2.5, 0.95, 0, 'Решётка реверса тяги (каскадная лопатка)');
+        }
+      }
+
+      // 7. 6 Thrust-reverser hydraulic actuators + 242 rivets, seal strips & perimeter bolts = 248
+      for (let i = 0; i < 6; i++) {
+        const th = (i / 6) * TAU + PI / 6;
+        addRadial(4, 1.35, 2.52, th, null, 1.65, 0.075, 0.075, MAT.ANO_BLUE, S, 1, EX-2.4, 1.05, 0, 'Гидропривод створок реверса тяги');
+      }
+      for (let i = 0; i < 242; i++) {
+        const ring = i % 2;
+        const idx = Math.floor(i / 2);
+        const th = (idx / 121) * TAU;
+        const bx = ring === 0 ? 2.72 : 5.14;
+        const bR = ring === 0 ? 2.45 : 1.72;
+        addRadial(2, bx, bR, th, null, 0.022, 0.036, 0.022, MAT.CHROME, S, 1, ring === 0 ? EX-1.6 : EX+0.1, 0.65, 0, 'Титановая заклёпка выходного сопла');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 8: EXTERNAL PLUMBING, HARNESSES & FADEC (EXACTLY 1,100 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 8;
+      // 1. 16 Longitudinal & Helical Fluid/Fuel/Oil Pipe Runs x 16 segments = 256
+      for (let p = 0; p < 16; p++) {
+        const baseTh = (p / 16) * TAU + 0.11;
+        const mat = p % 4 === 0 ? MAT.COPPER : (p % 4 === 1 ? MAT.CHROME : (p % 4 === 2 ? MAT.ANO_BLUE : MAT.NICKEL_GOLD));
+        const pipeR = 0.036 + (p % 3) * 0.010;
+        for (let s = 0; s < 16; s++) {
+          const sx = -2.35 + s * 0.44;
+          const swirlTh = baseTh + Math.sin(s * 0.45 + p) * 0.10;
+          const rEnv = sx < 0.35 ? 1.50 : (sx < 2.15 ? 1.62 : 1.56 + (sx - 2.15) * 0.14);
+          const isUnion = (s % 4 === 3);
+          const mesh = isUnion ? 2 : 4;
+          addRadial(mesh, sx, rEnv + (p % 2) * 0.05, swirlTh, isUnion ? qAxisAngle(0, 0, 1, PI*0.5) : null, isUnion ? pipeR*1.4 : 0.46, isUnion ? pipeR*1.8 : pipeR, isUnion ? pipeR*1.4 : pipeR, isUnion ? MAT.ANO_BLUE : mat, S, 1, 0, 1.35, 0, isUnion ? 'Накидная муфта магистрали AN-8' : 'Внешняя топливно-масляная магистраль');
+        }
+      }
+
+      // 2. Twin High-Pressure Bleed-Air Ducts with Expansion Bellows (2 x 42 = 84)
+      for (let side = 0; side < 2; side++) {
+        const th = side === 0 ? PI * 0.35 : -PI * 0.35;
+        for (let k = 0; k < 42; k++) {
+          const kx = -1.60 + k * 0.14;
+          const rEnv = kx < 0.35 ? 1.64 : (kx < 2.2 ? 1.72 : 1.72 + (kx - 2.2) * 0.12);
+          const isBellows = (k % 3 !== 0);
+          addRadial(isBellows ? 10 : 4, kx, rEnv, th, null, isBellows ? 1.0 : 0.15, isBellows ? 0.16 : 0.14, isBellows ? 0.16 : 0.14, isBellows ? MAT.STEEL_MACH : MAT.TI_BRUSHED, S, 1, 0, 1.55, 0, isBellows ? 'Сильфонный компенсатор отбора воздуха' : 'Трубопровод отбора воздуха ВД (ECS)');
+        }
+      }
+
+      // 3. Dual-Channel FADEC Avionics Enclosures on Fan Case (2 x 70 = 140)
+      for (let side = 0; side < 2; side++) {
+        const th = side === 0 ? PI * 0.56 : -PI * 0.56;
+        const fx = -3.85;
+        const fR = 2.86;
+        addRadial(6, fx, fR, th, null, 0.78, 0.18, 0.54, MAT.TI_DARK, S, 1, -2.2, 1.65, 0, `Цифровой блок управления FADEC (Канал ${side+1})`);
+        addRadial(6, fx, fR + 0.10, th, null, 0.72, 0.04, 0.48, MAT.ALU_SATIN, S, 1, -2.2, 1.70, 0, `Радиаторная крышка FADEC ${side+1}`);
+        // 24 cooling fins + 12 circular cannon connectors + 32 mounting bolts/dampers = 68 (+2 = 70!)
+        for (let f = 0; f < 24; f++) {
+          addRadial(6, fx - 0.34 + f * 0.029, fR + 0.135, th, null, 0.012, 0.045, 0.44, MAT.ALU_SATIN, S, 1, -2.2, 1.72, 0, `Ребро охлаждения электроники FADEC`);
+        }
+        for (let c = 0; c < 12; c++) {
+          const cx = fx - 0.30 + (c % 6) * 0.12;
+          const offA = c < 6 ? -0.095 : 0.095;
+          addRadial(4, cx, fR + 0.03, th + offA, qAxisAngle(0, 1, 0, PI*0.5), 0.12, 0.068, 0.068, c % 3 === 0 ? MAT.ANO_BLUE : (c % 3 === 1 ? MAT.ANO_RED : MAT.NICKEL_GOLD), S, 1, -2.2, 1.68, 0, `Авиационный разъём MIL-DTL-38999 (FADEC)`);
+        }
+        for (let b = 0; b < 32; b++) {
+          const row = b % 2;
+          const col = Math.floor(b / 2);
+          const bx = fx - 0.36 + (col % 8) * 0.102;
+          const offA = (col < 8 ? -0.10 : 0.10) + (row ? 0.008 : -0.008);
+          addRadial(b % 4 === 0 ? 8 : 2, bx, fR - 0.03, th + offA, null, 0.026, 0.042, 0.026, b % 4 === 0 ? MAT.ANO_RED : MAT.CHROME, S, 1, -2.2, 1.60, 0, 'Амортизатор/болт крепления FADEC');
+        }
+      }
+
+      // 4. Wiring Harnesses (8 x 24 = 192) + 144 P-clamps + 144 clamp bolts + 140 EGT thermocouples/sensors = 620
+      for (let h = 0; h < 8; h++) {
+        const th = (h / 8) * TAU + 0.25;
+        for (let s = 0; s < 24; s++) {
+          const sx = -4.20 + s * 0.38;
+          const rEnv = sx < -2.6 ? 2.82 : (sx < 0.35 ? 1.56 : (sx < 2.2 ? 1.68 : 1.68 + (sx - 2.2) * 0.13));
+          addRadial(4, sx, rEnv, th + Math.cos(s * 0.5) * 0.04, null, 0.40, 0.024, 0.024, h % 2 === 0 ? MAT.CARBON : MAT.ANO_RED, S, 1, 0, 1.50, 0, 'Экранированный жгут датчиков FADEC');
+        }
+      }
+      for (let i = 0; i < 144; i++) {
+        const line = i % 8;
+        const posIdx = Math.floor(i / 8);
+        const sx = -4.0 + posIdx * 0.50;
+        const th = (line / 8) * TAU + 0.25;
+        const rEnv = sx < -2.6 ? 2.82 : (sx < 0.35 ? 1.56 : (sx < 2.2 ? 1.68 : 1.68 + (sx - 2.2) * 0.13));
+        addRadial(3, sx, rEnv, th, null, 0.036, 0.055, 0.055, MAT.ANO_BLUE, S, 1, 0, 1.52, 0, 'P-образный хомут крепления жгута');
+        addRadial(2, sx, rEnv - 0.03, th, null, 0.018, 0.032, 0.018, MAT.CHROME, S, 1, 0, 1.52, 0, 'Винт фиксации P-хомута');
+      }
+      for (let i = 0; i < 140; i++) {
+        const ring = i % 4;
+        const idx = Math.floor(i / 4);
+        const th = (idx / 35) * TAU;
+        const sx = [2.15, 2.98, 4.10, 4.95][ring];
+        const rEnv = [1.46, 1.54, 1.72, 1.86][ring];
+        addRadial(4, sx, rEnv + 0.04, th, qAxisAngle(0, 0, 1, PI*0.5), 0.13, 0.024, 0.024, ring % 2 === 0 ? MAT.NICKEL_GOLD : MAT.ANO_RED, S, 1, +2.0, 0.85, 0, 'Термопара измерения температуры газов (EGT)');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // SUBSYSTEM 9: OUTER CARBON NACELLE, PYLON TRUSS & FASTENERS (EXACTLY 1,200 parts)
+    // ------------------------------------------------------------------------
+    {
+      const S = 9;
+      // 1. Sculpted Carbon-Composite Outer Nacelle Cowl Panels: 24 x 12 axial stations = 288
+      for (let st = 0; st < 12; st++) {
+        const nx = -5.62 + st * 0.72;
+        const nR = nacelleR(nx);
+        const mat = st === 0 ? MAT.TI_BRUSHED : (st === 11 ? MAT.TI_DARK : MAT.CARBON);
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, nx, 0, th, null, 0.745, nR, nR, mat, S, 2, (st - 5.5) * 0.18, 2.15, 0, `Композитная панель обтекателя гондолы CFRP`);
+        }
+      }
+
+      // 2. 6 Circumferential Titanium Frame Bulkheads (6x24=144) + 12 Longitudinal Stringers (12x10=120) = 264
+      for (let r = 0; r < 6; r++) {
+        const rx = -5.20 + r * 1.48;
+        const rR = nacelleR(rx) - 0.12;
+        for (let i = 0; i < 24; i++) {
+          const th = (i / 24) * TAU;
+          addRadial(13, rx, 0, th, null, 0.10, rR, rR, MAT.TI_BRUSHED, S, 2, (r - 2.5) * 0.25, 1.85, 0, `Титановый шпангоут гондолы #${r+1}`);
+        }
+      }
+      for (let l = 0; l < 12; l++) {
+        const th = (l / 12) * TAU;
+        for (let s = 0; s < 10; s++) {
+          const sx = -5.15 + s * 0.80;
+          const sR = nacelleR(sx) - 0.13;
+          addRadial(12, sx, sR, th, null, 0.76, 0.08, 0.06, MAT.ALU_SATIN, S, 2, (s - 4.5) * 0.15, 1.75, 0, 'Продольный силовой стрингер гондолы');
+        }
+      }
+
+      // 3. Overhead Structural Wing-Mounting Pylon Truss (12 o'clock, +Y, sleek aerospace aft taper!) = 268 parts
+      const PY = +2.65;
+      const pylonTopY = (x) => 4.18 - ((x + 3.72) / 8.28) * 0.62;
+      const pylonBotY = (x) => 3.20 - ((x + 3.72) / 8.28) * 0.28;
+      // 4 main longitudinal titanium box-spar I-beams (4 x 6 segments = 24)
+      for (let sp = 0; sp < 4; sp++) {
+        const isTop = sp >= 2;
+        const sz = (sp % 2 === 0) ? -0.44 : 0.44;
+        for (let seg = 0; seg < 6; seg++) {
+          const x0 = -3.72 + seg * 1.38;
+          const x1 = x0 + 1.38;
+          const y0 = isTop ? pylonTopY(x0) : pylonBotY(x0);
+          const y1 = isTop ? pylonTopY(x1) : pylonBotY(x1);
+          const dx = x1 - x0, dy = y1 - y0;
+          const len = Math.hypot(dx, dy);
+          addPart(12, (x0+x1)*0.5, (y0+y1)*0.5, sz, qAlignX(dx, dy, 0), len, 0.15, 0.14, MAT.TI_BRUSHED, S, 0, 0, PY, 0, 0, 'Главный титановый лонжерон пилона крыла');
+        }
+      }
+      // 68 diagonal space-frame truss struts connecting upper/lower & left/right spars
+      for (let bay = 0; bay < 6; bay++) {
+        const x0 = -3.72 + bay * 1.38;
+        const x1 = x0 + 1.38;
+        const yB0 = pylonBotY(x0), yB1 = pylonBotY(x1);
+        const yT0 = pylonTopY(x0), yT1 = pylonTopY(x1);
+        const pairs = [
+          // Left side diagonals + vertical
+          [[x0, yB0, -0.44], [x1, yT1, -0.44]],
+          [[x0, yT0, -0.44], [x1, yB1, -0.44]],
+          [[x0, yB0, -0.44], [x0, yT0, -0.44]],
+          // Right side diagonals + vertical
+          [[x0, yB0,  0.44], [x1, yT1,  0.44]],
+          [[x0, yT0,  0.44], [x1, yB1,  0.44]],
+          [[x0, yB0,  0.44], [x0, yT0,  0.44]],
+          // Cross braces top & bottom
+          [[x0, yB0, -0.44], [x0, yB0, 0.44]],
+          [[x0, yT0, -0.44], [x0, yT0, 0.44]],
+          [[x0, yB0, -0.44], [x1, yB1, 0.44]],
+          [[x0, yT0, -0.44], [x1, yT1, 0.44]],
+        ];
+        for (const [a, b] of pairs) {
+          const dx = b[0]-a[0], dy = b[1]-a[1], dz = b[2]-a[2];
+          const len = Math.hypot(dx, dy, dz);
+          addPart(12, (a[0]+b[0])*0.5, (a[1]+b[1])*0.5, (a[2]+b[2])*0.5, qAlignX(dx, dy, dz), len, 0.085, 0.075, MAT.TI_DARK, S, 0, 0, PY, 0, 0, 'Диагональный раскос фермы пилона');
+        }
+      }
+      // 8 heavy mounting yoke struts + twin diagonal thrust links (= 68 total struts!)
+      const mountLinks = [
+        // Forward fan-frame mount yoke (4)
+        [[-3.35, pylonBotY(-3.35), -0.44], [-3.35, 2.75, -0.62]],
+        [[-3.35, pylonBotY(-3.35),  0.44], [-3.35, 2.75,  0.62]],
+        [[-2.55, pylonBotY(-2.55), -0.44], [-2.62, 2.48, -0.35]],
+        [[-2.55, pylonBotY(-2.55),  0.44], [-2.62, 2.48,  0.35]],
+        // Rear turbine-frame mount yoke (2)
+        [[ 4.55, pylonBotY( 4.55), -0.44], [ 5.05, 1.80, -0.32]],
+        [[ 4.55, pylonBotY( 4.55),  0.44], [ 5.05, 1.80,  0.32]],
+        // Twin primary thrust-link diagonal rods from core frame up to aft pylon (2)
+        [[-2.40, 1.48, -0.48], [ 1.80, pylonBotY(1.80), -0.40]],
+        [[-2.40, 1.48,  0.48], [ 1.80, pylonBotY(1.80),  0.40]],
+      ];
+      for (let m = 0; m < mountLinks.length; m++) {
+        const [a, b] = mountLinks[m];
+        const dx = b[0]-a[0], dy = b[1]-a[1], dz = b[2]-a[2];
+        const len = Math.hypot(dx, dy, dz);
+        addPart(m >= 6 ? 4 : 12, (a[0]+b[0])*0.5, (a[1]+b[1])*0.5, (a[2]+b[2])*0.5, qAlignX(dx, dy, dz), len, m >= 6 ? 0.105 : 0.14, m >= 6 ? 0.105 : 0.13, m >= 6 ? MAT.CHROME : MAT.TI_BRUSHED, S, 0, 0, PY*0.8, 0, 0, m >= 6 ? 'Силовая тяга передачи осевой тяги' : 'Кованый кронштейн подвески двигателя');
+      }
+      // 36 forged titanium nodal gussets + 140 structural shear bolts (24 + 68 + 36 + 140 = 268!)
+      for (let n = 0; n < 36; n++) {
+        const col = n % 9;
+        const corner = Math.floor(n / 9);
+        const gx = -3.72 + col * 1.035;
+        const gy = corner < 2 ? pylonBotY(gx) : pylonTopY(gx);
+        const gz = (corner % 2 === 0) ? -0.44 : 0.44;
+        addPart(6, gx, gy, gz, qIdentity(), 0.23, 0.20, 0.18, MAT.NICKEL_GOLD, S, 0, 0, PY, 0, 0, 'Кованый узловой фитинг фермы пилона');
+      }
+      for (let b = 0; b < 140; b++) {
+        const col = b % 35;
+        const side = Math.floor(b / 35);
+        const bx = -3.70 + col * 0.24;
+        const by = side < 2 ? pylonBotY(bx) : pylonTopY(bx);
+        const bz = (side % 2 === 0) ? -0.52 : 0.52;
+        addPart(2, bx, by, bz, qAxisAngle(1, 0, 0, (side % 2 === 0) ? -PI*0.5 : PI*0.5), 0.032, 0.055, 0.032, MAT.CHROME, S, 0, 0, PY, 0, 0, 'Срезной силовой болт узла пилона (Inconel)');
+      }
+
+      // 4. Nacelle Panel Latches (12 x 5 = 60) + 320 Flush Aerodynamic Rivets = 380
+      for (let l = 0; l < 12; l++) {
+        const lx = -3.9 + (l % 6) * 1.15;
+        const th = l < 6 ? PI * 0.92 : -PI * 0.92;
+        const lR = nacelleR(lx) + 0.02;
+        addRadial(6, lx, lR, th, null, 0.24, 0.04, 0.09, MAT.ANO_RED, S, 2, 0, 2.22, 0, 'Замок капота гондолы быстросъёмный');
+        addRadial(6, lx + 0.04, lR + 0.02, th, null, 0.14, 0.02, 0.05, MAT.CHROME, S, 2, 0, 2.25, 0, 'Рукоятка замка капота');
+        addRadial(4, lx - 0.10, lR, th, qAxisAngle(0, 1, 0, PI*0.5), 0.10, 0.022, 0.022, MAT.CHROME, S, 2, 0, 2.22, 0, 'Ось замка капота');
+        addRadial(2, lx - 0.10, lR, th + 0.02, null, 0.02, 0.035, 0.02, MAT.CHROME, S, 2, 0, 2.22, 0, 'Винт замка капота (лев.)');
+        addRadial(2, lx - 0.10, lR, th - 0.02, null, 0.02, 0.035, 0.02, MAT.CHROME, S, 2, 0, 2.22, 0, 'Винт замка капота (прав.)');
+      }
+      for (let i = 0; i < 320; i++) {
+        const ring = i % 8;
+        const idx = Math.floor(i / 8);
+        const th = (idx / 40) * TAU;
+        const rx = -5.26 + ring * 1.08;
+        const rR = nacelleR(rx) + 0.008;
+        addRadial(8, rx, rR, th, null, 0.028, 0.016, 0.028, MAT.CHROME, S, 2, (ring - 3.5) * 0.18, 2.20, 0, 'Потайная аэродинамическая заклёпка гондолы');
+      }
+    }
+
+    // Strict verification of exact 20,000 parts!
+    let sum = 0;
+    for (let i = 0; i < 10; i++) {
+      sum += subCounts[i];
+      if (subCounts[i] !== SUBSYSTEMS[i].target) {
+        console.warn(`Subsystem ${SUBSYSTEMS[i].key} count=${subCounts[i]} expected=${SUBSYSTEMS[i].target}`);
+      }
+    }
+    console.info(`AURORA-20K assembled: ${parts.length} parts (sum=${sum})`);
+
+    return { parts, subCounts, gearData };
+  }
+
+  // ============================================================================
+  // 5. WEBGL2 INSTANCED PBR + CUTAWAY + ANIMATION RENDERING ENGINE
+  // ============================================================================
+  const VERT_SRC = `#version 300 es
+  precision highp float;
+
+  layout(location = 0) in vec3 aVertPos;
+  layout(location = 1) in vec3 aVertNorm;
+  layout(location = 2) in vec3 aInstPos;
+  layout(location = 3) in vec4 aInstQuat;
+  layout(location = 4) in vec3 aInstScale;
+  layout(location = 5) in vec4 aInstColorMetal;
+  layout(location = 6) in vec4 aInstParams;      // x=roughness, y=emissive, z=subId, w=cuttable
+  layout(location = 7) in vec4 aInstExplodeAnim; // xyz=explodeVec, w=animChannel
+
+  uniform mat4 uViewProj;
+  uniform float uExplode;
+  uniform float uAngleN1;
+  uniform float uAngleN2;
+  uniform float uSubVis[10];
+  uniform int uHoverSub;
+  uniform vec4 uGearData[18];
+
+  out vec3 vWorldPos;
+  out vec3 vPreExplodePos;
+  out vec3 vWorldNorm;
+  out vec3 vAlbedo;
+  out float vMetallic;
+  out float vRoughness;
+  out float vEmissive;
+  out float vCuttable;
+  out float vHoverBoost;
+
+  vec3 qrot(vec4 q, vec3 v) {
+    vec3 t = 2.0 * cross(q.xyz, v);
+    return v + q.w * t + cross(q.xyz, t);
+  }
+
+  vec3 rotX(vec3 v, float a) {
+    float c = cos(a), s = sin(a);
+    return vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
+  }
+
+  vec3 rotY(vec3 v, float a) {
+    float c = cos(a), s = sin(a);
+    return vec3(v.x * c + v.z * s, v.y, -v.x * s + v.z * c);
+  }
+
+  void main() {
+    int subId = int(aInstParams.z + 0.5);
+    if (uSubVis[subId] < 0.5) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      return;
+    }
+
+    vec3 localP = aVertPos * aInstScale;
+    vec3 localN = normalize(aVertNorm / max(abs(aInstScale), vec3(1e-4)));
+
+    vec3 pos = qrot(aInstQuat, localP) + aInstPos;
+    vec3 norm = normalize(qrot(aInstQuat, localN));
+
+    int ch = int(aInstExplodeAnim.w + 0.5);
+    if (ch == 1) {
+      pos = rotX(pos, uAngleN1);
+      norm = rotX(norm, uAngleN1);
+    } else if (ch == 2) {
+      pos = rotX(pos, uAngleN2);
+      norm = rotX(norm, uAngleN2);
+    } else if (ch >= 3 && ch <= 20) {
+      vec4 gd = uGearData[ch - 3];
+      float ang = uAngleN2 * gd.w;
+      pos = rotX(pos - gd.xyz, ang) + gd.xyz;
+      norm = rotX(norm, ang);
+    } else if (ch == 21) {
+      vec3 piv = vec3(-2.28, 0.0, 0.0);
+      float ang = uAngleN2 * 1.15;
+      pos = rotY(pos - piv, ang) + piv;
+      norm = rotY(norm, ang);
+    }
+
+    vPreExplodePos = pos;
+    pos += aInstExplodeAnim.xyz * uExplode;
+
+    vWorldPos = pos;
+    vWorldNorm = normalize(norm);
+    vAlbedo = aInstColorMetal.rgb;
+    vMetallic = aInstColorMetal.a;
+    vRoughness = aInstParams.x;
+    vEmissive = aInstParams.y;
+    vCuttable = aInstParams.w;
+    vHoverBoost = (uHoverSub == subId) ? 1.0 : 0.0;
+
+    gl_Position = uViewProj * vec4(pos, 1.0);
+  }
+  `;
+
+  const FRAG_SRC = `#version 300 es
+  precision highp float;
+
+  in vec3 vWorldPos;
+  in vec3 vPreExplodePos;
+  in vec3 vWorldNorm;
+  in vec3 vAlbedo;
+  in float vMetallic;
+  in float vRoughness;
+  in float vEmissive;
+  in float vCuttable;
+  in float vHoverBoost;
+
+  uniform vec3 uCamPos;
+  uniform float uCutawayRad;
+  uniform float uThrottle;
+  uniform float uTime;
+  uniform int uRenderMode; // 0=PBR Studio, 1=Blueprint, 2=X-Ray, 3=Thermal
+  uniform float uIsLightTheme;
+
+  out vec4 fragColor;
+
+  const float PI = 3.14159265359;
+
+  // Procedural HDR Studio Softbox Reflection Environment
+  vec3 sampleStudioEnv(vec3 R, float rough) {
+    float y = R.y;
+    vec3 skyLow = mix(vec3(0.06, 0.08, 0.12), vec3(0.28, 0.32, 0.38), uIsLightTheme);
+    vec3 skyMid = mix(vec3(0.16, 0.21, 0.29), vec3(0.55, 0.62, 0.72), uIsLightTheme);
+    vec3 skyTop = mix(vec3(0.32, 0.39, 0.50), vec3(0.88, 0.92, 0.98), uIsLightTheme);
+    vec3 col = y > 0.0 ? mix(skyMid, skyTop, pow(y, 0.65)) : mix(skyMid, skyLow, pow(-y, 0.5));
+
+    // Overhead main studio softbox strip
+    float s1 = smoothstep(0.60 - rough * 0.45, 0.94, dot(R, normalize(vec3(0.15, 0.94, 0.25))));
+    col += vec3(1.55, 1.50, 1.42) * s1 * (1.15 - rough * 0.65);
+
+    // Cool cyan left architectural rim light
+    float s2 = smoothstep(0.55 - rough * 0.45, 0.92, dot(R, normalize(vec3(-0.78, 0.38, 0.50))));
+    col += vec3(0.65, 1.05, 1.45) * s2 * (1.0 - rough * 0.5);
+
+    // Warm amber right accent softbox
+    float s3 = smoothstep(0.58 - rough * 0.45, 0.94, dot(R, normalize(vec3(0.76, 0.30, -0.56))));
+    col += vec3(1.25, 0.85, 0.50) * s3 * (0.95 - rough * 0.55);
+
+    return col;
+  }
+
+  // Thermal gas-path false-color palette
+  vec3 thermalRamp(float t) {
+    t = clamp(t, 0.0, 1.0);
+    vec3 c0 = vec3(0.08, 0.24, 0.78); // icy intake air
+    vec3 c1 = vec3(0.05, 0.72, 0.88); // LP booster
+    vec3 c2 = vec3(0.22, 0.85, 0.45); // HP compressor mid
+    vec3 c3 = vec3(0.98, 0.82, 0.14); // HPC exit
+    vec3 c4 = vec3(1.00, 0.28, 0.06); // combustor 1650C
+    vec3 c5 = vec3(1.00, 0.96, 0.80); // white-hot plasma
+    if (t < 0.22) return mix(c0, c1, t / 0.22);
+    if (t < 0.44) return mix(c1, c2, (t - 0.22) / 0.22);
+    if (t < 0.66) return mix(c2, c3, (t - 0.44) / 0.22);
+    if (t < 0.88) return mix(c3, c4, (t - 0.66) / 0.22);
+    return mix(c4, c5, (t - 0.88) / 0.12);
+  }
+
+  float ggxD(float NdotH, float a2) {
+    float d = NdotH * NdotH * (a2 - 1.0) + 1.0;
+    return a2 / (PI * d * d + 1e-5);
+  }
+
+  float geomSchlick(float NdotV, float k) {
+    return NdotV / (NdotV * (1.0 - k) + k + 1e-5);
+  }
+
+  void main() {
+    // 1. Crisp Angular Cutaway Wedge around X-axis (front-upper quadrant y>0, z>0)
+    float cutEdgeGlow = 0.0;
+    if (vCuttable > 0.5 && uCutawayRad > 0.005) {
+      float rad = length(vPreExplodePos.yz);
+      if (rad > 0.25) {
+        // Angle measured from +Z toward +Y: 0 at +Z, PI/2 at +Y, PI at -Z
+        float ang = atan(vPreExplodePos.y, vPreExplodePos.z);
+        // Normalize angle relative to start of front-upper cutaway wedge (ang0 = -0.18 rad)
+        float rel = mod(ang + 0.18 + 6.2831853, 6.2831853);
+        // Nacelle outer panels (cuttable == 2) open slightly wider (+0.16 rad) so compressor/combustor internals breathe visually!
+        float effCut = uCutawayRad + (vCuttable > 1.5 ? 0.18 : 0.0);
+        if (rel < effCut) {
+          discard;
+        }
+        float distEdge = min(rel - effCut, 6.2831853 - rel);
+        cutEdgeGlow = 1.0 - smoothstep(0.0, 0.030, distEdge);
+      }
+    }
+
+    vec3 N = normalize(gl_FrontFacing ? vWorldNorm : -vWorldNorm);
+    vec3 V = normalize(uCamPos - vWorldPos);
+    float NdotV = max(dot(N, V), 0.001);
+
+    // Subtle radial depth AO so nested compressor/turbine rings have rich contrast
+    float radialR = length(vPreExplodePos.yz);
+    float radialAO = mix(0.55, 1.0, smoothstep(0.15, 2.35, radialR));
+    float groundAO = mix(0.75, 1.0, smoothstep(-3.1, -1.2, vWorldPos.y));
+    float ao = radialAO * groundAO;
+
+    // Render Mode 1: Technical Blueprint CAD
+    if (uRenderMode == 1) {
+      float fres = pow(1.0 - NdotV, 2.2);
+      float ndl = max(dot(N, normalize(vec3(0.4, 0.8, 0.6))), 0.0);
+      vec3 baseBlue = mix(vec3(0.05, 0.14, 0.28), vec3(0.10, 0.30, 0.55), ndl * 0.7 + 0.3) * ao;
+      vec3 edgeCyan = vec3(0.45, 0.90, 1.0) * (fres * 1.35 + cutEdgeGlow * 1.4);
+      vec3 gridLine = vec3(0.25, 0.78, 1.0) * smoothstep(0.94, 1.0, abs(sin(vWorldPos.x * 16.0))) * 0.18;
+      vec3 col = baseBlue + edgeCyan + gridLine + vHoverBoost * vec3(0.45, 0.65, 0.15);
+      fragColor = vec4(col, 1.0);
+      return;
+    }
+
+    // Render Mode 2: Holographic X-Ray
+    if (uRenderMode == 2) {
+      float fres = pow(1.0 - NdotV, 1.9);
+      vec3 tint = mix(vec3(0.12, 0.68, 0.98), vec3(1.0, 0.55, 0.15), clamp(vEmissive * 0.5, 0.0, 1.0));
+      if (vCuttable < 0.5) tint = mix(tint, vec3(0.65, 0.95, 1.0), 0.45);
+      vec3 col = tint * (0.20 + fres * 1.45) + cutEdgeGlow * vec3(1.0, 0.35, 0.20) * 0.8 + vHoverBoost * vec3(0.8, 0.8, 0.2);
+      float alpha = clamp(0.12 + fres * 0.52 + (vCuttable < 0.5 ? 0.18 : 0.0) + vEmissive * 0.35 + vHoverBoost * 0.4, 0.08, 0.92);
+      fragColor = vec4(col, alpha);
+      return;
+    }
+
+    // Compute PBR albedo (or Thermal False-Color for Mode 3)
+    vec3 albedo = vAlbedo;
+    float metallic = vMetallic;
+    float roughness = vRoughness;
+    float emissive = vEmissive;
+
+    if (uRenderMode == 3) {
+      // Aerodynamic gas-path temperature profile along X and radial proximity to core
+      float x = vPreExplodePos.x;
+      float coreProx = 1.0 - smoothstep(1.35, 2.65, radialR);
+      float temp = 0.08;
+      if (x < -2.3) temp = mix(0.05, 0.24, (x + 6.0) / 3.7);
+      else if (x < 0.4) temp = mix(0.24, 0.62, (x + 2.3) / 2.7);
+      else if (x < 2.2) temp = mix(0.68, 0.98, sin(clamp((x - 0.4) / 1.8, 0.0, 1.0) * PI));
+      else if (x < 5.0) temp = mix(0.86, 0.58, (x - 2.2) / 2.8);
+      else temp = mix(0.58, 0.42, clamp((x - 5.0) / 2.2, 0.0, 1.0));
+      temp = mix(0.10, temp, 0.28 + 0.72 * coreProx);
+      albedo = thermalRamp(temp + vEmissive * 0.12);
+      metallic = 0.25;
+      roughness = 0.38;
+      emissive = max(emissive * 0.45, smoothstep(0.65, 1.0, temp) * 0.55);
+    }
+
+    // Machined painted red/orange museum cutaway edge!
+    if (cutEdgeGlow > 0.01 && uRenderMode == 0) {
+      albedo = mix(albedo, vec3(0.95, 0.24, 0.10), cutEdgeGlow * 0.92);
+      metallic = mix(metallic, 0.25, cutEdgeGlow);
+      roughness = mix(roughness, 0.30, cutEdgeGlow);
+      emissive += cutEdgeGlow * 0.38;
+    }
+
+    // Cook-Torrance GGX PBR Lighting
+    float a = max(roughness * roughness, 0.015);
+    float a2 = a * a;
+    float k = (roughness + 1.0) * (roughness + 1.0) / 8.0;
+    vec3 F0 = mix(vec3(0.04), albedo, metallic);
+
+    vec3 Lo = vec3(0.0);
+
+    // 3 Analytic Studio Lights: Key (warm white), Fill/Rim (cool cyan), Back-Accent (warm amber)
+    vec3 lightDirs[3];
+    lightDirs[0] = normalize(vec3(-0.35, 0.78, 0.52));
+    lightDirs[1] = normalize(vec3(0.62, 0.35, -0.70));
+    lightDirs[2] = normalize(vec3(-0.65, -0.42, -0.62));
+
+    vec3 lightCols[3];
+    lightCols[0] = vec3(2.85, 2.78, 2.68);
+    lightCols[1] = vec3(1.15, 1.55, 2.15);
+    lightCols[2] = vec3(1.10, 0.80, 0.55);
+
+    for (int i = 0; i < 3; i++) {
+      vec3 L = lightDirs[i];
+      vec3 H = normalize(V + L);
+      float NdotL = max(dot(N, L), 0.0);
+      if (NdotL > 0.0) {
+        float NdotH = max(dot(N, H), 0.0);
+        float HdotV = max(dot(H, V), 0.0);
+        vec3 F = F0 + (1.0 - F0) * pow(1.0 - HdotV, 5.0);
+        float D = ggxD(NdotH, a2);
+        float G = geomSchlick(NdotV, k) * geomSchlick(NdotL, k);
+        vec3 spec = (D * G * F) / (4.0 * NdotV * NdotL + 1e-4);
+        vec3 kD = (1.0 - F) * (1.0 - metallic);
+        Lo += (kD * albedo / PI + spec) * lightCols[i] * NdotL;
+      }
+    }
+
+    // Pulsing Internal Combustor Fire Point Light radiating at x = +1.30
+    float flamePulse = (0.35 + 0.65 * uThrottle) * (0.90 + 0.10 * sin(uTime * 11.0 + vPreExplodePos.z * 3.0));
+    vec3 fireCenter = vec3(1.25, 0.0, 0.0);
+    vec3 toFire = fireCenter - vPreExplodePos;
+    float fireDist = length(toFire);
+    if (fireDist < 3.4) {
+      vec3 Lf = normalize(toFire);
+      float atten = 1.0 / (0.35 + fireDist * fireDist * 1.15);
+      float NdotLf = max(dot(N, Lf), 0.0);
+      Lo += albedo * vec3(3.2, 1.05, 0.22) * atten * (0.28 + 0.72 * NdotLf) * flamePulse * (1.0 - metallic * 0.45);
+    }
+
+    // IBL Environment Reflection & Diffuse Ambient
+    vec3 R = reflect(-V, N);
+    vec3 Fenv = F0 + (max(vec3(1.0 - roughness), F0) - F0) * pow(1.0 - NdotV, 5.0);
+    vec3 envSpec = sampleStudioEnv(R, roughness);
+    vec3 envDiff = sampleStudioEnv(N, 0.92);
+    vec3 ambient = ((1.0 - Fenv) * (1.0 - metallic) * albedo * envDiff * 0.52 + Fenv * envSpec * (1.0 - roughness * 0.58)) * ao;
+
+    // Self-emissive combustor plasma & turbine hot glow
+    vec3 emCol = albedo * emissive * (0.45 + 0.75 * flamePulse);
+
+    vec3 color = ambient + Lo * (0.45 + 0.55 * ao) + emCol;
+
+    // Subsystem hover highlight
+    if (vHoverBoost > 0.5) {
+      float rimH = pow(1.0 - NdotV, 2.0);
+      color += vec3(0.18, 0.42, 0.75) * (0.22 + rimH * 0.75);
+    }
+
+    // ACES Filmic Tone Mapping + Gamma
+    color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
+
+    fragColor = vec4(color, 1.0);
+  }
+  `;
+
+  // Studio floor technical CAD grid shader
+  const FLOOR_VERT = `#version 300 es
+  precision highp float;
+  layout(location = 0) in vec2 aPos;
+  uniform mat4 uViewProj;
+  out vec3 vWorld;
+  void main() {
+    vWorld = vec3(aPos.x * 26.0, -3.55, aPos.y * 26.0);
+    gl_Position = uViewProj * vec4(vWorld, 1.0);
+  }
+  `;
+  const FLOOR_FRAG = `#version 300 es
+  precision highp float;
+  in vec3 vWorld;
+  uniform float uIsLightTheme;
+  uniform int uRenderMode;
+  out vec4 fragColor;
+  void main() {
+    float r = length(vWorld.xz);
+    float fade = 1.0 - smoothstep(5.5, 19.5, r);
+    if (fade <= 0.002) discard;
+
+    vec2 g1 = abs(fract(vWorld.xz - 0.5) - 0.5) / fwidth(vWorld.xz);
+    float line1 = 1.0 - min(min(g1.x, g1.y), 1.0);
+    vec2 g5 = abs(fract(vWorld.xz * 0.2 - 0.5) - 0.5) / fwidth(vWorld.xz * 0.2);
+    float line5 = 1.0 - min(min(g5.x, g5.y), 1.0);
+
+    // Soft elliptical shadow directly beneath the engine
+    float ex = vWorld.x / 6.4;
+    float ez = vWorld.z / 3.0;
+    float engShadow = exp(-(ex*ex + ez*ez) * 1.45);
+
+    vec3 gridCol = uRenderMode == 1
+      ? vec3(0.20, 0.72, 1.0)
+      : mix(vec3(0.32, 0.42, 0.56), vec3(0.45, 0.50, 0.58), uIsLightTheme);
+
+    float alpha = (line1 * 0.14 + line5 * 0.28) * fade;
+    vec3 shadowCol = mix(vec3(0.01, 0.02, 0.03), vec3(0.68, 0.72, 0.78), uIsLightTheme);
+    vec3 outCol = mix(shadowCol, gridCol, clamp(alpha * 2.5, 0.0, 1.0));
+    float outAlpha = max(alpha, engShadow * (uIsLightTheme > 0.5 ? 0.26 : 0.45));
+    fragColor = vec4(outCol, outAlpha);
+  }
+  `;
+
+  // Selection beacon cube wireframe shader
+  const BEACON_VERT = `#version 300 es
+  precision highp float;
+  layout(location = 0) in vec3 aPos;
+  uniform mat4 uViewProj;
+  uniform vec3 uCenter;
+  uniform float uRadius;
+  void main() {
+    gl_Position = uViewProj * vec4(uCenter + aPos * uRadius, 1.0);
+  }
+  `;
+  const BEACON_FRAG = `#version 300 es
+  precision highp float;
+  out vec4 fragColor;
+  void main() {
+    fragColor = vec4(0.18, 0.92, 1.0, 1.0);
+  }
+  `;
+
+  function compileShader(gl, type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      throw new Error('Shader error: ' + gl.getShaderInfoLog(sh));
+    }
+    return sh;
+  }
+  function createProgram(gl, vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl, gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl, gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      throw new Error('Link error: ' + gl.getProgramInfoLog(p));
+    }
+    return p;
+  }
+
+  // ============================================================================
+  // 6. INITIALIZATION, GPU BUFFER UPLOAD & INTERACTION
+  // ============================================================================
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.getElementById('loadingStage').textContent = 'Ошибка: требуется WebGL2';
+    throw new Error('WebGL2 unavailable');
+  }
+
+  const mainProg = createProgram(gl, VERT_SRC, FRAG_SRC);
+  const floorProg = createProgram(gl, FLOOR_VERT, FLOOR_FRAG);
+  const beaconProg = createProgram(gl, BEACON_VERT, BEACON_FRAG);
+
+  // Build 14 procedural meshes
+  document.getElementById('loadingBar').style.width = '35%';
+  const meshes = MESH_BUILDERS.map(fn => fn());
+
+  // Generate 20,000 parametric turbofan parts
+  document.getElementById('loadingBar').style.width = '68%';
+  const { parts, subCounts, gearData } = buildTurbofan20000();
+
+  // Bucket instances by meshId for 14 single-call instanced draws!
+  const buckets = Array.from({ length: meshes.length }, () => []);
+  for (let i = 0; i < parts.length; i++) {
+    buckets[parts[i].meshId].push(parts[i]);
+  }
+
+  const STRIDE_FLOATS = 22;
+  const STRIDE_BYTES = STRIDE_FLOATS * 4;
+  let totalSceneTris = 0;
+
+  const drawBatches = meshes.map((mesh, meshId) => {
+    const list = buckets[meshId];
+    totalSceneTris += list.length * mesh.triCount;
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+
+    // Static geometry VBOs
+    const posBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh.positions, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+    const normBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh.normals, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+    const idxBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
+
+    // Per-instance interleaved VBO
+    const instArr = new Float32Array(list.length * STRIDE_FLOATS);
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i];
+      const o = i * STRIDE_FLOATS;
+      instArr[o + 0]  = p.pos[0];
+      instArr[o + 1]  = p.pos[1];
+      instArr[o + 2]  = p.pos[2];
+      instArr[o + 3]  = p.quat[0];
+      instArr[o + 4]  = p.quat[1];
+      instArr[o + 5]  = p.quat[2];
+      instArr[o + 6]  = p.quat[3];
+      instArr[o + 7]  = p.scale[0];
+      instArr[o + 8]  = p.scale[1];
+      instArr[o + 9]  = p.scale[2];
+      instArr[o + 10] = p.color[0];
+      instArr[o + 11] = p.color[1];
+      instArr[o + 12] = p.color[2];
+      instArr[o + 13] = p.metallic;
+      instArr[o + 14] = p.roughness;
+      instArr[o + 15] = p.emissive;
+      instArr[o + 16] = p.subId;
+      instArr[o + 17] = p.cuttable;
+      instArr[o + 18] = p.explode[0];
+      instArr[o + 19] = p.explode[1];
+      instArr[o + 20] = p.explode[2];
+      instArr[o + 21] = p.animCh;
+    }
+    const instBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, instArr, gl.STATIC_DRAW);
+
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, STRIDE_BYTES, 0);  gl.vertexAttribDivisor(2, 1);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, STRIDE_BYTES, 12); gl.vertexAttribDivisor(3, 1);
+    gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 3, gl.FLOAT, false, STRIDE_BYTES, 28); gl.vertexAttribDivisor(4, 1);
+    gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 4, gl.FLOAT, false, STRIDE_BYTES, 40); gl.vertexAttribDivisor(5, 1);
+    gl.enableVertexAttribArray(6); gl.vertexAttribPointer(6, 4, gl.FLOAT, false, STRIDE_BYTES, 56); gl.vertexAttribDivisor(6, 1);
+    gl.enableVertexAttribArray(7); gl.vertexAttribPointer(7, 4, gl.FLOAT, false, STRIDE_BYTES, 72); gl.vertexAttribDivisor(7, 1);
+
+    gl.bindVertexArray(null);
+    return { vao, indexCount: mesh.indices.length, instanceCount: list.length };
+  });
+
+  // Floor quad VAO
+  const floorVao = gl.createVertexArray();
+  gl.bindVertexArray(floorVao);
+  const floorBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, floorBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,-1, 1,1, -1,1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  // Selection Beacon wireframe cube VAO
+  const beaconVao = gl.createVertexArray();
+  gl.bindVertexArray(beaconVao);
+  const bVerts = new Float32Array([
+    -1,-1,-1, 1,-1,-1,  1,-1,-1, 1, 1,-1,  1, 1,-1,-1, 1,-1, -1, 1,-1,-1,-1,-1,
+    -1,-1, 1, 1,-1, 1,  1,-1, 1, 1, 1, 1,  1, 1, 1,-1, 1, 1, -1, 1, 1,-1,-1, 1,
+    -1,-1,-1,-1,-1, 1,  1,-1,-1, 1,-1, 1,  1, 1,-1, 1, 1, 1, -1, 1,-1,-1, 1, 1
+  ]);
+  const beaconBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, beaconBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, bVerts, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  // Uniform locations
+  const U = {
+    viewProj: gl.getUniformLocation(mainProg, 'uViewProj'),
+    explode: gl.getUniformLocation(mainProg, 'uExplode'),
+    angleN1: gl.getUniformLocation(mainProg, 'uAngleN1'),
+    angleN2: gl.getUniformLocation(mainProg, 'uAngleN2'),
+    subVis: gl.getUniformLocation(mainProg, 'uSubVis'),
+    hoverSub: gl.getUniformLocation(mainProg, 'uHoverSub'),
+    gearData: gl.getUniformLocation(mainProg, 'uGearData'),
+    camPos: gl.getUniformLocation(mainProg, 'uCamPos'),
+    cutawayRad: gl.getUniformLocation(mainProg, 'uCutawayRad'),
+    throttle: gl.getUniformLocation(mainProg, 'uThrottle'),
+    time: gl.getUniformLocation(mainProg, 'uTime'),
+    renderMode: gl.getUniformLocation(mainProg, 'uRenderMode'),
+    isLightTheme: gl.getUniformLocation(mainProg, 'uIsLightTheme'),
+  };
+  const UF = {
+    viewProj: gl.getUniformLocation(floorProg, 'uViewProj'),
+    isLightTheme: gl.getUniformLocation(floorProg, 'uIsLightTheme'),
+    renderMode: gl.getUniformLocation(floorProg, 'uRenderMode'),
+  };
+  const UB = {
+    viewProj: gl.getUniformLocation(beaconProg, 'uViewProj'),
+    center: gl.getUniformLocation(beaconProg, 'uCenter'),
+    radius: gl.getUniformLocation(beaconProg, 'uRadius'),
+  };
+
+  // ============================================================================
+  // 7. STATE, CAMERA PRESETS & THEME DETECTION
+  // ============================================================================
+  const state = {
+    cutawayDeg: 115,
+    explode: 0.0,
+    throttle: 0.65,
+    renderMode: 0,
+    autoOrbit: true,
+    subVis: new Float32Array(10).fill(1.0),
+    hoverSub: -1,
+    selectedPart: null,
+    angleN1: 0,
+    angleN2: 0,
+    isLightTheme: false,
+  };
+
+  // Spherical orbit camera with smooth damping
+  const cam = {
+    yaw: -0.58, pitch: 0.25, dist: 15.6, target: [-0.2, 0.25, 0.0],
+    tYaw: -0.58, tPitch: 0.25, tDist: 15.6, tTarget: [-0.2, 0.25, 0.0],
+    eye: [0, 0, 15.6],
+    viewProj: new Float32Array(16),
+  };
+
+  const CAM_PRESETS = {
+    hero:    { yaw: -0.58, pitch:  0.25, dist: 15.6, target: [-0.2,  0.25, 0.0] },
+    fan:     { yaw: -1.32, pitch:  0.14, dist:  9.2, target: [-4.5,  0.00, 0.0] },
+    core:    { yaw: -0.24, pitch:  0.22, dist:  7.2, target: [ 0.8,  0.08, 0.0] },
+    gearbox: { yaw:  0.56, pitch: -0.34, dist:  5.4, target: [-1.8, -1.95, 0.0] },
+    exhaust: { yaw:  0.86, pitch:  0.20, dist:  9.8, target: [ 4.3,  0.10, 0.0] },
+    top:     { yaw: -0.02, pitch:  1.44, dist: 16.4, target: [ 0.1,  0.00, 0.0] },
+  };
+
+  function detectTheme() {
+    if (document.documentElement.classList.contains('light')) {
+      state.isLightTheme = true;
+      return;
+    }
+    const bg = getComputedStyle(document.body).backgroundColor;
+    const m = bg && bg.match(/\d+/g);
+    if (m && m.length >= 3) {
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      state.isLightTheme = lum > 0.55;
+    } else {
+      state.isLightTheme = false;
+    }
+  }
+  detectTheme();
+  window.addEventListener('themechange', detectTheme);
+
+  // Update HUD counters
+  document.getElementById('hudTotalBadge').textContent = `${parts.length.toLocaleString('ru-RU')} деталей`;
+  document.getElementById('hudTriCount').textContent = `${(totalSceneTris / 1e6).toFixed(2)}M`;
+
+  function updateVisibleCounter() {
+    let vis = 0;
+    for (let i = 0; i < 10; i++) if (state.subVis[i] > 0.5) vis += subCounts[i];
+    document.getElementById('hudVisibleCount').textContent = vis.toLocaleString('ru-RU');
+  }
+
+  // Build interactive BOM list
+  const bomList = document.getElementById('bomList');
+  function renderBomList() {
+    bomList.innerHTML = '';
+    SUBSYSTEMS.forEach(sub => {
+      const active = state.subVis[sub.id] > 0.5;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left text-xs transition-colors ${
+        active
+          ? 'bg-[var(--background)]/80 border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'
+          : 'bg-transparent border-transparent text-[var(--muted-foreground)] opacity-55 hover:opacity-85'
+      }`;
+      row.innerHTML = `
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="h-2.5 w-2.5 rounded-sm shrink-0" style="background:${sub.color}; opacity:${active ? 1 : 0.3}"></span>
+          <span class="truncate">${sub.name}</span>
+        </span>
+        <span class="font-mono tabular-nums shrink-0 text-[var(--muted-foreground)]">${subCounts[sub.id].toLocaleString('ru-RU')}</span>
+      `;
+      row.addEventListener('click', () => {
+        state.subVis[sub.id] = state.subVis[sub.id] > 0.5 ? 0.0 : 1.0;
+        updateVisibleCounter();
+        renderBomList();
+      });
+      row.addEventListener('mouseenter', () => { state.hoverSub = sub.id; });
+      row.addEventListener('mouseleave', () => { if (state.hoverSub === sub.id) state.hoverSub = -1; });
+      bomList.appendChild(row);
+    });
+  }
+  renderBomList();
+  updateVisibleCounter();
+
+  // ============================================================================
+  // 8. PART PICKING & INSPECTOR
+  // ============================================================================
+  function getPartLiveWorldPos(p) {
+    let x = p.pos[0], y = p.pos[1], z = p.pos[2];
+    const ch = p.animCh;
+    if (ch === 1 || ch === 2) {
+      const a = ch === 1 ? state.angleN1 : state.angleN2;
+      const c = Math.cos(a), s = Math.sin(a);
+      const ny = y * c - z * s;
+      const nz = y * s + z * c;
+      y = ny; z = nz;
+    } else if (ch >= 3 && ch <= 20) {
+      const g = ch - 3;
+      const gx = gearData[g*4], gy = gearData[g*4+1], gz = gearData[g*4+2], gw = gearData[g*4+3];
+      const a = state.angleN2 * gw;
+      const c = Math.cos(a), s = Math.sin(a);
+      const dy = y - gy, dz = z - gz;
+      y = gy + dy * c - dz * s;
+      z = gz + dy * s + dz * c;
+    }
+    return [
+      x + p.explode[0] * state.explode,
+      y + p.explode[1] * state.explode,
+      z + p.explode[2] * state.explode,
+    ];
+  }
+
+  function pickPartAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ndcY = 1 - ((clientY - rect.top) / rect.height) * 2;
+
+    // Build camera ray
+    const eye = cam.eye;
+    let fx = cam.target[0] - eye[0], fy = cam.target[1] - eye[1], fz = cam.target[2] - eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1; fx/=fl; fy/=fl; fz/=fl;
+    let rx = fz * 0 - fy * 0; // wait: up=(0,1,0), right = cross(fwd, up)
+    rx = -fz; const ry = 0; let rz = fx;
+    const rl = Math.hypot(rx, ry, rz) || 1; rx/=rl; rz/=rl;
+    const ux = ry*fz - rz*fy, uy = rz*fx - rx*fz, uz = rx*fy - ry*fx;
+
+    const aspect = rect.width / Math.max(1, rect.height);
+    const tanHalf = Math.tan((getActiveFovDeg(aspect) * PI / 180) * 0.5);
+    let dx = fx + rx * ndcX * aspect * tanHalf + ux * ndcY * tanHalf;
+    let dy = fy + ry * ndcX * aspect * tanHalf + uy * ndcY * tanHalf;
+    let dz = fz + rz * ndcX * aspect * tanHalf + uz * ndcY * tanHalf;
+    const dl = Math.hypot(dx, dy, dz) || 1; dx/=dl; dy/=dl; dz/=dl;
+
+    const cutRad = state.cutawayDeg * PI / 180;
+    let bestT = Infinity;
+    let bestPart = null;
+
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      if (state.subVis[p.subId] < 0.5) continue;
+
+      // Skip parts clipped by cutaway
+      if (p.cuttable > 0.5 && cutRad > 0.005) {
+        const rad = Math.hypot(p.pos[1], p.pos[2]);
+        if (rad > 0.25) {
+          const ang = Math.atan2(p.pos[1], p.pos[2]);
+          const rel = ((ang + 0.18) % TAU + TAU) % TAU;
+          const eff = cutRad + (p.cuttable > 1.5 ? 0.18 : 0.0);
+          if (rel < eff) continue;
+        }
+      }
+
+      const wp = getPartLiveWorldPos(p);
+      const ocx = wp[0] - eye[0], ocy = wp[1] - eye[1], ocz = wp[2] - eye[2];
+      const tProj = ocx * dx + ocy * dy + ocz * dz;
+      if (tProj <= 0.1 || tProj >= bestT) continue;
+      const px = eye[0] + dx * tProj - wp[0];
+      const py = eye[1] + dy * tProj - wp[1];
+      const pz = eye[2] + dz * tProj - wp[2];
+      const d2 = px*px + py*py + pz*pz;
+      const boundR = Math.max(0.08, Math.max(p.scale[0], p.scale[1], p.scale[2]) * (p.meshId === 13 ? 0.22 : 0.55));
+      if (d2 < boundR * boundR) {
+        bestT = tProj;
+        bestPart = p;
+      }
+    }
+
+    if (bestPart) {
+      state.selectedPart = bestPart;
+      const card = document.getElementById('inspectorCard');
+      card.classList.remove('hidden');
+      document.getElementById('inspSerial').textContent = `#${String(bestPart.id).padStart(5, '0')} / ${parts.length.toLocaleString('ru-RU')}`;
+      document.getElementById('inspName').textContent = bestPart.name;
+      document.getElementById('inspSubsystem').textContent = SUBSYSTEMS[bestPart.subId].name;
+      document.getElementById('inspMaterial').textContent = bestPart.matLabel;
+      const ch = bestPart.animCh;
+      document.getElementById('inspMotion').textContent =
+        ch === 0 ? 'Статор / неподвижный узел' :
+        ch === 1 ? 'Ротор НД (контур N1)' :
+        ch === 2 ? 'Ротор ВД (контур N2, 2.35×)' :
+        ch === 21 ? 'Радиальная рессора привода' :
+        `Шестерня КДА #${ch - 2} (синхр. зацепление)`;
+      document.getElementById('inspMesh').textContent = MESH_NAMES[bestPart.meshId];
+    }
+  }
+
+  function getActiveFovDeg(aspect) {
+    // Expand vertical FOV cleanly on narrow portrait phone screens so full horizontal engine never clips
+    return aspect < 1.0 ? Math.min(82, 42 / Math.pow(Math.max(0.35, aspect), 0.74)) : 42;
+  }
+
+  // ============================================================================
+  // 9. MULTI-TOUCH (PINCH/PAN/ORBIT) + MOUSE CONTROLS
+  // ============================================================================
+  const activePtrs = new Map();
+  let dragMode = 'orbit', downX = 0, downY = 0, downTime = 0, wasMultiTouch = false, lastTapTime = 0;
+  let prevPinchDist = 0, prevMidX = 0, prevMidY = 0;
+
+  function getPinchStats() {
+    const arr = Array.from(activePtrs.values());
+    const dx = arr[0].x - arr[1].x;
+    const dy = arr[0].y - arr[1].y;
+    return {
+      dist: Math.hypot(dx, dy) || 1,
+      midX: (arr[0].x + arr[1].x) * 0.5,
+      midY: (arr[0].y + arr[1].y) * 0.5,
+    };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePtrs.size === 1) {
+      dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+      downX = e.clientX;
+      downY = e.clientY;
+      downTime = performance.now();
+      wasMultiTouch = false;
+    } else if (activePtrs.size === 2) {
+      wasMultiTouch = true;
+      const st = getPinchStats();
+      prevPinchDist = st.dist;
+      prevMidX = st.midX;
+      prevMidY = st.midY;
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const prev = activePtrs.get(e.pointerId);
+    if (!prev) return;
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    prev.x = e.clientX;
+    prev.y = e.clientY;
+
+    if (activePtrs.size === 1 && !wasMultiTouch) {
+      if (dragMode === 'orbit') {
+        state.autoOrbit = false;
+        syncAutoOrbitBtn();
+        cam.tYaw -= dx * 0.007;
+        cam.tPitch = Math.max(-1.42, Math.min(1.48, cam.tPitch + dy * 0.007));
+      } else {
+        const panScale = cam.dist * 0.0014;
+        const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+        cam.tTarget[0] -= (cy * dx) * panScale;
+        cam.tTarget[2] += (sy * dx) * panScale;
+        cam.tTarget[1] += dy * panScale;
+      }
+    } else if (activePtrs.size >= 2) {
+      state.autoOrbit = false;
+      syncAutoOrbitBtn();
+      const st = getPinchStats();
+      if (prevPinchDist > 1) {
+        const ratio = prevPinchDist / st.dist;
+        cam.tDist = Math.max(3.2, Math.min(36.0, cam.tDist * ratio));
+      }
+      const mdx = st.midX - prevMidX;
+      const mdy = st.midY - prevMidY;
+      const panScale = cam.dist * 0.0015;
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      cam.tTarget[0] -= (cy * mdx) * panScale;
+      cam.tTarget[2] += (sy * mdx) * panScale;
+      cam.tTarget[1] += mdy * panScale;
+      prevPinchDist = st.dist;
+      prevMidX = st.midX;
+      prevMidY = st.midY;
+    }
+  });
+
+  function handlePointerEnd(e) {
+    if (!activePtrs.has(e.pointerId)) return;
+    activePtrs.delete(e.pointerId);
+    if (activePtrs.size === 0 && !wasMultiTouch && e.button !== 2) {
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      const elapsed = performance.now() - downTime;
+      if (moved < 9 && elapsed < 350) {
+        const now = performance.now();
+        if (now - lastTapTime < 280) {
+          applyCamPreset('hero');
+          lastTapTime = 0;
+        } else {
+          lastTapTime = now;
+          pickPartAt(e.clientX, e.clientY);
+        }
+      }
+    } else if (activePtrs.size === 1) {
+      prevPinchDist = 0;
+    }
+  }
+  canvas.addEventListener('pointerup', handlePointerEnd);
+  canvas.addEventListener('pointercancel', handlePointerEnd);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    cam.tDist = Math.max(3.2, Math.min(36.0, cam.tDist * Math.exp(e.deltaY * 0.0011)));
+  }, { passive: false });
+
+  // UI Wire-up
+  const sldCutaway = document.getElementById('sldCutaway');
+  const sldExplode = document.getElementById('sldExplode');
+  const sldThrottle = document.getElementById('sldThrottle');
+  const mobCutBtn = document.getElementById('mobCutBtn');
+  const mobExpBtn = document.getElementById('mobExpBtn');
+  const mobModeBtn = document.getElementById('mobModeBtn');
+  const MODE_SHORT = ['PBR', 'CAD', 'Рентген', 'Термо'];
+
+  function syncQuickPills() {
+    if (mobCutBtn) mobCutBtn.textContent = `Разрез: ${state.cutawayDeg}°`;
+    if (mobExpBtn) mobExpBtn.textContent = `Разборка: ${Math.round(state.explode * 100)}%`;
+    if (mobModeBtn) mobModeBtn.textContent = MODE_SHORT[state.renderMode] || 'PBR';
+  }
+
+  sldCutaway.addEventListener('input', () => {
+    state.cutawayDeg = Number(sldCutaway.value);
+    document.getElementById('valCutaway').textContent = `${state.cutawayDeg}°`;
+    syncQuickPills();
+  });
+  sldExplode.addEventListener('input', () => {
+    const pct = Number(sldExplode.value);
+    state.explode = pct / 100;
+    document.getElementById('valExplode').textContent = `${pct}%`;
+    syncQuickPills();
+  });
+  sldThrottle.addEventListener('input', () => {
+    const pct = Number(sldThrottle.value);
+    state.throttle = pct / 100;
+    document.getElementById('valThrottle').textContent = `${pct}%`;
+  });
+
+  if (mobCutBtn) {
+    mobCutBtn.addEventListener('click', () => {
+      const steps = [0, 115, 200];
+      const next = steps[(steps.findIndex(v => Math.abs(v - state.cutawayDeg) < 20) + 1) % steps.length];
+      state.cutawayDeg = next;
+      sldCutaway.value = next;
+      document.getElementById('valCutaway').textContent = `${next}°`;
+      syncQuickPills();
+    });
+  }
+  if (mobExpBtn) {
+    mobExpBtn.addEventListener('click', () => {
+      const nextPct = state.explode < 0.25 ? 68 : 0;
+      state.explode = nextPct / 100;
+      sldExplode.value = nextPct;
+      document.getElementById('valExplode').textContent = `${nextPct}%`;
+      syncQuickPills();
+    });
+  }
+  if (mobModeBtn) {
+    mobModeBtn.addEventListener('click', () => {
+      const nextMode = (state.renderMode + 1) % 4;
+      const targetBtn = document.querySelector(`.mode-btn[data-mode="${nextMode}"]`);
+      if (targetBtn) targetBtn.click();
+      syncQuickPills();
+    });
+  }
+
+  function syncAutoOrbitBtn() {
+    const btn = document.getElementById('btnAutoOrbit');
+    btn.textContent = `Автооблёт: ${state.autoOrbit ? 'ВКЛ' : 'ВЫКЛ'}`;
+    btn.className = state.autoOrbit
+      ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)]'
+      : 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]';
+  }
+  document.getElementById('btnAutoOrbit').addEventListener('click', () => {
+    state.autoOrbit = !state.autoOrbit;
+    syncAutoOrbitBtn();
+  });
+
+  let autoHidNacelle = false;
+  function applyCamPreset(key) {
+    const p = CAM_PRESETS[key];
+    if (!p) return;
+    if (key === 'gearbox' && state.subVis[9] > 0.5) {
+      state.subVis[9] = 0.0;
+      autoHidNacelle = true;
+      updateVisibleCounter();
+      renderBomList();
+    } else if (key !== 'gearbox' && autoHidNacelle) {
+      state.subVis[9] = 1.0;
+      autoHidNacelle = false;
+      updateVisibleCounter();
+      renderBomList();
+    }
+    cam.tYaw = p.yaw;
+    cam.tPitch = p.pitch;
+    cam.tDist = p.dist;
+    cam.tTarget = [...p.target];
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      const on = btn.dataset.cam === key;
+      btn.className = on
+        ? 'cam-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'cam-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+    });
+  }
+  document.querySelectorAll('.cam-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.autoOrbit = false;
+      syncAutoOrbitBtn();
+      applyCamPreset(btn.dataset.cam);
+    });
+  });
+  document.getElementById('btnResetView').addEventListener('click', () => {
+    sldCutaway.value = 115; state.cutawayDeg = 115; document.getElementById('valCutaway').textContent = '115°';
+    sldExplode.value = 0; state.explode = 0; document.getElementById('valExplode').textContent = '0%';
+    sldThrottle.value = 65; state.throttle = 0.65; document.getElementById('valThrottle').textContent = '65%';
+    state.subVis.fill(1.0);
+    state.selectedPart = null;
+    document.getElementById('inspectorCard').classList.add('hidden');
+    updateVisibleCounter();
+    renderBomList();
+    syncQuickPills();
+    state.autoOrbit = true;
+    syncAutoOrbitBtn();
+    applyCamPreset('hero');
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.renderMode = Number(btn.dataset.mode);
+      syncQuickPills();
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        const on = Number(b.dataset.mode) === state.renderMode;
+        b.className = on
+          ? 'mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]';
+      });
+    });
+  });
+
+  document.getElementById('btnShowAll').addEventListener('click', () => {
+    state.subVis.fill(1.0);
+    updateVisibleCounter();
+    renderBomList();
+  });
+  document.getElementById('btnSoloCore').addEventListener('click', () => {
+    // Show fan, LP booster, HP compressor, combustor, turbines, shafts & gearbox (hide nacelle/plumbing)
+    for (let i = 0; i < 10; i++) state.subVis[i] = (i === 8 || i === 9) ? 0.0 : 1.0;
+    updateVisibleCounter();
+    renderBomList();
+  });
+  document.getElementById('btnCloseInspector').addEventListener('click', () => {
+    state.selectedPart = null;
+    document.getElementById('inspectorCard').classList.add('hidden');
+  });
+
+  // Mobile drawer toggle
+  const drawer = document.getElementById('controlDrawer');
+  document.getElementById('btnToggleDrawer').addEventListener('click', () => {
+    drawer.classList.toggle('translate-x-full');
+  });
+  document.getElementById('btnCloseDrawer').addEventListener('click', () => {
+    drawer.classList.add('translate-x-full');
+  });
+
+  // ============================================================================
+  // 10. STANDARDS-COMPLIANT GLTF 2.0 BINARY (.GLB) EXPORTER (ALL 20,000 PARTS!)
+  // ============================================================================
+  function buildCompactExportMesh(meshId) {
+    // Lightweight closed solid LODs (~12-32 tris/part) so 20,000 parts export as a crisp ~18MB GLB in <1s
+    const mb = createMeshBuilder();
+    if (meshId === 1 || meshId === 3 || meshId === 4 || meshId === 7 || meshId === 10 || meshId === 11) {
+      const seg = meshId === 1 ? 10 : (meshId === 11 ? 6 : 8);
+      const r0 = 0.5, r1 = meshId === 7 ? 0.12 : 0.5;
+      const hx = 0.5;
+      for (let i = 0; i < seg; i++) {
+        const a0 = (i / seg) * TAU, a1 = ((i + 1) / seg) * TAU;
+        const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+        if (meshId === 11) {
+          mb.addQuadFlat([r0*c0,-hx,r0*s0],[r0*c1,-hx,r0*s1],[r0*c1,hx,r0*s1],[r0*c0,hx,r0*s0]);
+        } else {
+          mb.addQuadFlat([-hx,r0*c0,r0*s0],[-hx,r0*c1,r0*s1],[hx,r1*c1,r1*s1],[hx,r1*c0,r1*s0]);
+          mb.addTriFlat([-hx,0,0],[-hx,r0*c1,r0*s1],[-hx,r0*c0,r0*s0]);
+          mb.addTriFlat([ hx,0,0],[ hx,r1*c0,r1*s0],[ hx,r1*c1,r1*s1]);
+        }
+      }
+      return mb.finalize();
+    }
+    if (meshId === 0) {
+      // Twisted blade export LOD
+      const pts = [[-0.5,0],[0,0.11],[0.5,0],[0,-0.03]];
+      const ring0 = pts.map(p => [p[0], 0, p[1]]);
+      const ct = Math.cos(0.4), st = Math.sin(0.4);
+      const ring1 = pts.map(p => [p[0]*ct - p[1]*st, 1, p[0]*st + p[1]*ct]);
+      for (let i = 0; i < 4; i++) {
+        const j = (i + 1) % 4;
+        mb.addQuadFlat(ring0[i], ring0[j], ring1[j], ring1[i]);
+      }
+      mb.addQuadFlat(ring1[0], ring1[1], ring1[2], ring1[3]);
+      mb.addQuadFlat(ring0[3], ring0[2], ring0[1], ring0[0]);
+      return mb.finalize();
+    }
+    if (meshId === 13) {
+      // Curved 15-degree casing arc panel LOD
+      const ha = (14.6 * PI / 180) * 0.5;
+      const ro = 1.0, ri = 0.945, hx = 0.5;
+      const a0 = -ha, a1 = 0, a2 = ha;
+      const angs = [a0, a1, a2];
+      for (let i = 0; i < 2; i++) {
+        const c0 = Math.cos(angs[i]), s0 = Math.sin(angs[i]);
+        const c1 = Math.cos(angs[i+1]), s1 = Math.sin(angs[i+1]);
+        mb.addQuadFlat([-hx,ro*c0,ro*s0],[-hx,ro*c1,ro*s1],[hx,ro*c1,ro*s1],[hx,ro*c0,ro*s0]);
+        mb.addQuadFlat([hx,ri*c0,ri*s0],[hx,ri*c1,ri*s1],[-hx,ri*c1,ri*s1],[-hx,ri*c0,ri*s0]);
+      }
+      return mb.finalize();
+    }
+    // Crisp closed prism box LOD for bolts, spheres, brackets, beams, chevrons
+    const h = 0.5;
+    mb.addQuadFlat([ h,-h,-h],[ h, h,-h],[ h, h, h],[ h,-h, h]);
+    mb.addQuadFlat([-h,-h, h],[-h, h, h],[-h, h,-h],[-h,-h,-h]);
+    mb.addQuadFlat([-h, h,-h],[-h, h, h],[ h, h, h],[ h, h,-h]);
+    mb.addQuadFlat([-h,-h, h],[-h,-h,-h],[ h,-h,-h],[ h,-h, h]);
+    mb.addQuadFlat([-h,-h, h],[ h,-h, h],[ h, h, h],[-h, h, h]);
+    mb.addQuadFlat([ h,-h,-h],[-h,-h,-h],[-h, h,-h],[ h, h,-h]);
+    return mb.finalize();
+  }
+
+  function buildGlbBuffer() {
+        const lods = Array.from({ length: meshes.length }, (_, id) => buildCompactExportMesh(id));
+        const subGroups = Array.from({ length: 10 }, () => []);
+        for (const p of parts) {
+          if (state.subVis[p.subId] > 0.5) subGroups[p.subId].push(p);
+        }
+
+        const bufferViews = [];
+        const accessors = [];
+        const gltfMeshes = [];
+        const gltfNodes = [];
+        const binChunks = [];
+        let byteOffset = 0;
+
+        function pushBin(typedArr, target) {
+          const pad = (4 - (byteOffset % 4)) % 4;
+          if (pad > 0) {
+            binChunks.push(new Uint8Array(pad));
+            byteOffset += pad;
+          }
+          const bytes = new Uint8Array(typedArr.buffer, typedArr.byteOffset, typedArr.byteLength);
+          const bvIndex = bufferViews.length;
+          bufferViews.push({ buffer: 0, byteOffset, byteLength: bytes.byteLength, ...(target ? { target } : {}) });
+          binChunks.push(bytes);
+          byteOffset += bytes.byteLength;
+          return bvIndex;
+        }
+
+        const materials = [
+          { name: 'Aerospace_Metallic_PBR', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0.78, roughnessFactor: 0.30 } }
+        ];
+
+        for (let s = 0; s < 10; s++) {
+          const group = subGroups[s];
+          if (group.length === 0) continue;
+
+          let totalVerts = 0, totalIdx = 0;
+          for (const p of group) {
+            const m = lods[p.meshId];
+            totalVerts += m.positions.length / 3;
+            totalIdx += m.indices.length;
+          }
+
+          const posOut = new Float32Array(totalVerts * 3);
+          const normOut = new Float32Array(totalVerts * 3);
+          const colOut = new Uint8Array(totalVerts * 4);
+          const idxOut = new Uint32Array(totalIdx);
+
+          let vOff = 0, iOff = 0;
+          let minX = Infinity, minY = Infinity, minZ = Infinity;
+          let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+
+          for (const p of group) {
+            const m = lods[p.meshId];
+            const mVerts = m.positions.length / 3;
+            const wp = getPartLiveWorldPos(p);
+            const sx = p.scale[0], sy = p.scale[1], sz = p.scale[2];
+            const q = p.quat;
+            const r8 = Math.round(p.color[0] * 255);
+            const g8 = Math.round(p.color[1] * 255);
+            const b8 = Math.round(p.color[2] * 255);
+
+            for (let v = 0; v < mVerts; v++) {
+              const lx = m.positions[v*3] * sx;
+              const ly = m.positions[v*3+1] * sy;
+              const lz = m.positions[v*3+2] * sz;
+              const rp = qRotVec(q, lx, ly, lz);
+              const wx = rp[0] + wp[0], wy = rp[1] + wp[1], wz = rp[2] + wp[2];
+              const vo3 = (vOff + v) * 3;
+              posOut[vo3] = wx; posOut[vo3+1] = wy; posOut[vo3+2] = wz;
+              if (wx < minX) minX = wx; if (wx > maxX) maxX = wx;
+              if (wy < minY) minY = wy; if (wy > maxY) maxY = wy;
+              if (wz < minZ) minZ = wz; if (wz > maxZ) maxZ = wz;
+
+              const nx = m.normals[v*3] / (Math.abs(sx) || 1e-4);
+              const ny = m.normals[v*3+1] / (Math.abs(sy) || 1e-4);
+              const nz = m.normals[v*3+2] / (Math.abs(sz) || 1e-4);
+              const rn = qRotVec(q, nx, ny, nz);
+              const nl = Math.hypot(rn[0], rn[1], rn[2]) || 1;
+              normOut[vo3] = rn[0]/nl; normOut[vo3+1] = rn[1]/nl; normOut[vo3+2] = rn[2]/nl;
+
+              const vo4 = (vOff + v) * 4;
+              colOut[vo4] = r8; colOut[vo4+1] = g8; colOut[vo4+2] = b8; colOut[vo4+3] = 255;
+            }
+            for (let k = 0; k < m.indices.length; k++) {
+              idxOut[iOff + k] = m.indices[k] + vOff;
+            }
+            vOff += mVerts;
+            iOff += m.indices.length;
+          }
+
+          const bvPos = pushBin(posOut, 34962);
+          const bvNorm = pushBin(normOut, 34962);
+          const bvCol = pushBin(colOut, 34962);
+          const bvIdx = pushBin(idxOut, 34963);
+
+          const accPos = accessors.length;
+          accessors.push({ bufferView: bvPos, componentType: 5126, count: totalVerts, type: 'VEC3', min: [minX, minY, minZ], max: [maxX, maxY, maxZ] });
+          const accNorm = accessors.length;
+          accessors.push({ bufferView: bvNorm, componentType: 5126, count: totalVerts, type: 'VEC3' });
+          const accCol = accessors.length;
+          accessors.push({ bufferView: bvCol, componentType: 5121, normalized: true, count: totalVerts, type: 'VEC4' });
+          const accIdx = accessors.length;
+          accessors.push({ bufferView: bvIdx, componentType: 5125, count: totalIdx, type: 'SCALAR' });
+
+          const meshIdx = gltfMeshes.length;
+          gltfMeshes.push({
+            name: SUBSYSTEMS[s].key,
+            primitives: [{ attributes: { POSITION: accPos, NORMAL: accNorm, COLOR_0: accCol }, indices: accIdx, material: 0 }]
+          });
+          gltfNodes.push({ name: SUBSYSTEMS[s].name, mesh: meshIdx });
+        }
+
+        const binPad = (4 - (byteOffset % 4)) % 4;
+        if (binPad > 0) { binChunks.push(new Uint8Array(binPad)); byteOffset += binPad; }
+
+        const gltf = {
+          asset: { version: '2.0', generator: 'AURORA-20K Parametric Engine Exporter' },
+          scene: 0,
+          scenes: [{ name: 'AURORA_20K_Turbofan', nodes: gltfNodes.map((_, i) => i) }],
+          nodes: gltfNodes,
+          meshes: gltfMeshes,
+          materials,
+          accessors,
+          bufferViews,
+          buffers: [{ byteLength: byteOffset }],
+        };
+
+        const jsonStr = JSON.stringify(gltf);
+        const jsonBytesRaw = new TextEncoder().encode(jsonStr);
+        const jsonPad = (4 - (jsonBytesRaw.length % 4)) % 4;
+        const jsonLen = jsonBytesRaw.length + jsonPad;
+        const totalLen = 12 + 8 + jsonLen + 8 + byteOffset;
+
+        const out = new Uint8Array(totalLen);
+        const dv = new DataView(out.buffer);
+        dv.setUint32(0, 0x46546C67, true); // 'glTF'
+        dv.setUint32(4, 2, true);
+        dv.setUint32(8, totalLen, true);
+        dv.setUint32(12, jsonLen, true);
+        dv.setUint32(16, 0x4E4F534A, true); // 'JSON'
+        out.set(jsonBytesRaw, 20);
+        for (let i = 0; i < jsonPad; i++) out[20 + jsonBytesRaw.length + i] = 0x20;
+        const binStart = 20 + jsonLen;
+        dv.setUint32(binStart, byteOffset, true);
+        dv.setUint32(binStart + 4, 0x004E4942, true); // 'BIN\0'
+        let cursor = binStart + 8;
+        for (const chunk of binChunks) {
+          out.set(chunk, cursor);
+          cursor += chunk.length;
+        }
+
+        return { out, totalLen, nodeCount: gltfNodes.length, meshCount: gltfMeshes.length };
+  }
+
+  function exportToGLB() {
+    const statusEl = document.getElementById('exportStatus');
+    statusEl.textContent = 'Сборка бинарного файла .GLB (20 000 деталей)…';
+    setTimeout(() => {
+      try {
+        const { out, totalLen } = buildGlbBuffer();
+        const blob = new Blob([out], { type: 'model/gltf-binary' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'aurora_20k_turbofan.glb';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        statusEl.textContent = `Экспортировано: ${(totalLen / 1048576).toFixed(1)} МБ (.glb)`;
+      } catch (err) {
+        statusEl.textContent = `Ошибка экспорта: ${err.message}`;
+      }
+    }, 30);
+  }
+  document.getElementById('btnExportGlb').addEventListener('click', exportToGLB);
+
+  // ============================================================================
+  // 11. RENDER LOOP (60 FPS INSTANCED WEBGL2)
+  // ============================================================================
+  function resize() {
+    const isNarrow = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isNarrow ? 1.5 : 2);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }, false);
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Hide loader
+  document.getElementById('loadingBar').style.width = '100%';
+  setTimeout(() => {
+    const ov = document.getElementById('loadingOverlay');
+    ov.style.opacity = '0';
+    setTimeout(() => ov.remove(), 320);
+  }, 120);
+
+  let lastTime = performance.now();
+  let fpsFrames = 0, fpsAcc = 0;
+
+  // Expose testing hook for automated inspection
+  window.__AURORA_API = {
+    getStats: () => ({ totalParts: parts.length, subCounts: Array.from(subCounts), totalSceneTris }),
+    validateGlb: () => {
+      const t0 = performance.now();
+      const { out, totalLen, nodeCount, meshCount } = buildGlbBuffer();
+      const dv = new DataView(out.buffer);
+      const magic = dv.getUint32(0, true);
+      const version = dv.getUint32(4, true);
+      const declaredLen = dv.getUint32(8, true);
+      const jsonLen = dv.getUint32(12, true);
+      const jsonType = dv.getUint32(16, true);
+      const binType = dv.getUint32(20 + jsonLen + 4, true);
+      return {
+        validMagic: magic === 0x46546C67,
+        version,
+        lengthMatches: declaredLen === totalLen && totalLen === out.byteLength,
+        validChunks: jsonType === 0x4E4F534A && binType === 0x004E4942,
+        sizeMB: +(totalLen / 1048576).toFixed(2),
+        nodeCount,
+        meshCount,
+        buildMs: Math.round(performance.now() - t0),
+      };
+    },
+    setPreset: (name) => { state.autoOrbit = false; syncAutoOrbitBtn(); applyCamPreset(name); cam.yaw = cam.tYaw; cam.pitch = cam.tPitch; cam.dist = cam.tDist; cam.target = [...cam.tTarget]; },
+    setState: (opts) => {
+      if (opts.cutawayDeg !== undefined) { state.cutawayDeg = opts.cutawayDeg; sldCutaway.value = opts.cutawayDeg; document.getElementById('valCutaway').textContent = `${opts.cutawayDeg}°`; }
+      if (opts.explode !== undefined) { state.explode = opts.explode; sldExplode.value = Math.round(opts.explode*100); document.getElementById('valExplode').textContent = `${Math.round(opts.explode*100)}%`; }
+      if (opts.renderMode !== undefined) { state.renderMode = opts.renderMode; }
+      if (opts.autoOrbit !== undefined) { state.autoOrbit = opts.autoOrbit; syncAutoOrbitBtn(); }
+      syncQuickPills();
+    }
+  };
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - lastTime) * 0.001);
+    lastTime = now;
+
+    fpsFrames++;
+    fpsAcc += dt;
+    if (fpsAcc >= 0.4) {
+      document.getElementById('hudFps').textContent = Math.round(fpsFrames / fpsAcc);
+      fpsFrames = 0;
+      fpsAcc = 0;
+    }
+
+    resize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    // Smooth camera orbit & damping
+    if (state.autoOrbit) cam.tYaw += dt * 0.22;
+    const damp = 1 - Math.exp(-dt * 8.5);
+    cam.yaw += (cam.tYaw - cam.yaw) * damp;
+    cam.pitch += (cam.tPitch - cam.pitch) * damp;
+    cam.dist += (cam.tDist - cam.dist) * damp;
+    cam.target[0] += (cam.tTarget[0] - cam.target[0]) * damp;
+    cam.target[1] += (cam.tTarget[1] - cam.target[1]) * damp;
+    cam.target[2] += (cam.tTarget[2] - cam.target[2]) * damp;
+
+    // Advance dual-spool mechanical rotation
+    const speed = state.throttle * 2.8;
+    state.angleN1 = (state.angleN1 + dt * speed) % TAU;
+    state.angleN2 = (state.angleN2 - dt * speed * 2.35) % TAU; // counter-rotating HP spool!
+
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    cam.eye = [
+      cam.target[0] + cam.dist * cp * sy,
+      cam.target[1] + cam.dist * sp,
+      cam.target[2] + cam.dist * cp * cy,
+    ];
+
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const proj = mat4Perspective(getActiveFovDeg(aspect) * PI / 180, aspect, 0.1, 140.0);
+    const view = mat4LookAt(cam.eye, cam.target, [0, 1, 0]);
+    cam.viewProj = mat4Mul(proj, view);
+
+    // Adaptive studio clear color
+    if (state.renderMode === 1) {
+      gl.clearColor(0.03, 0.08, 0.16, 1.0);
+    } else if (state.renderMode === 2) {
+      gl.clearColor(0.02, 0.04, 0.07, 1.0);
+    } else if (state.isLightTheme) {
+      gl.clearColor(0.92, 0.94, 0.96, 1.0);
+    } else {
+      gl.clearColor(0.055, 0.068, 0.090, 1.0);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // 1. Draw Studio Floor CAD Grid
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.CULL_FACE);
+
+    gl.useProgram(floorProg);
+    gl.uniformMatrix4fv(UF.viewProj, false, cam.viewProj);
+    gl.uniform1f(UF.isLightTheme, state.isLightTheme ? 1.0 : 0.0);
+    gl.uniform1i(UF.renderMode, state.renderMode);
+    gl.bindVertexArray(floorVao);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // 2. Draw all 20,000 Instanced Turbofan Parts (14 draw calls!)
+    gl.useProgram(mainProg);
+    gl.uniformMatrix4fv(U.viewProj, false, cam.viewProj);
+    gl.uniform1f(U.explode, state.explode);
+    gl.uniform1f(U.angleN1, state.angleN1);
+    gl.uniform1f(U.angleN2, state.angleN2);
+    gl.uniform1fv(U.subVis, state.subVis);
+    gl.uniform1i(U.hoverSub, state.hoverSub);
+    gl.uniform4fv(U.gearData, gearData);
+    gl.uniform3fv(U.camPos, cam.eye);
+    gl.uniform1f(U.cutawayRad, state.cutawayDeg * PI / 180);
+    gl.uniform1f(U.throttle, state.throttle);
+    gl.uniform1f(U.time, now * 0.001);
+    gl.uniform1i(U.renderMode, state.renderMode);
+    gl.uniform1f(U.isLightTheme, state.isLightTheme ? 1.0 : 0.0);
+
+    if (state.renderMode === 2) {
+      // Holographic X-Ray additive/translucent pass
+      gl.depthMask(false);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    } else {
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
+
+    for (let i = 0; i < drawBatches.length; i++) {
+      const b = drawBatches[i];
+      if (b.instanceCount === 0) continue;
+      gl.bindVertexArray(b.vao);
+      gl.drawElementsInstanced(gl.TRIANGLES, b.indexCount, gl.UNSIGNED_SHORT, 0, b.instanceCount);
+    }
+
+    // 3. Draw 3D Selection Beacon around clicked part
+    if (state.selectedPart && state.subVis[state.selectedPart.subId] > 0.5) {
+      const p = state.selectedPart;
+      const wp = getPartLiveWorldPos(p);
+      const rad = Math.max(0.12, Math.max(p.scale[0], p.scale[1], p.scale[2]) * 0.65);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+      gl.useProgram(beaconProg);
+      gl.uniformMatrix4fv(UB.viewProj, false, cam.viewProj);
+      gl.uniform3fv(UB.center, wp);
+      gl.uniform1f(UB.radius, rad);
+      gl.bindVertexArray(beaconVao);
+      gl.drawArrays(gl.LINES, 0, 24);
+    }
+
+    gl.bindVertexArray(null);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
